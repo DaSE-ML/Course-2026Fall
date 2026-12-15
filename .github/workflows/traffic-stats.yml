@@ -1,0 +1,63 @@
+# 课程仓流量留存：GitHub 只保留过去 14 天的访问/克隆数据，过期即丢。
+# 每月 1 号、15 号（UTC 01:00 = 北京 09:00）抓一次完整 14 天窗口，按日合并去重后
+# 提交到 stats/traffic-history.json；相邻两次抓取的窗口首尾衔接，长期拼出连续曲线。
+#
+# 【下学期使用说明】（2026 秋季学期于 2026-12-31 结束，之后本任务自动停止抓取）
+#   1. 恢复采集：把下面 END_DATE 改成新学期的结束日期即可，其余不用动；
+#   2. 调整频率：改 on.schedule 的 cron（traffic 窗口 14 天，抓取间隔 ≤14 天即无缝衔接）；
+#   3. 手动补抓：仓库 Actions 页选本 workflow → Run workflow；
+#   4. 数据格式：stats/traffic-history.json 里 views/clones 按日聚合 {count, uniques}。
+#
+# 【首次启用前提】traffic API 需要 push 级权限，workflow 自带的 GITHUB_TOKEN 读不了它：
+#   仓库 Settings → Secrets and variables → Actions → New repository secret：
+#     Name: TRAFFIC_PAT
+#     Value: 你的 Personal Access Token（classic 勾 repo；fine-grained 给本仓 Contents 读写 + Administration 读）
+
+name: traffic-stats
+
+on:
+  schedule:
+    - cron: "0 1 1,15 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 学期结束检查（超出 END_DATE 直接跳过）
+        run: |
+          END_DATE=20261231   # 本学期结束日；下学期改这里即可恢复采集
+          if [ "$(date -u +%Y%m%d)" -gt "$END_DATE" ]; then
+            echo "当前日期已超过 END_DATE=$END_DATE，本学期流量统计已停止。下学期请更新 END_DATE 后重新启用。"
+            exit 0
+          fi
+
+      - name: 抓取 14 天流量并合并留存
+        env:
+          GH_TOKEN: ${{ secrets.TRAFFIC_PAT }}
+        run: |
+          mkdir -p stats
+          F=stats/traffic-history.json
+          [ -f "$F" ] || echo '{"views":{},"clones":{}}' > "$F"
+
+          V=$(gh api repos/DaSE-ML/Course-2026Fall/traffic/views)
+          C=$(gh api repos/DaSE-ML/Course-2026Fall/traffic/clones)
+
+          jq --argjson v "$V" --argjson c "$C" '
+            .views  += ($v.views  | map({(.timestamp[0:10]): {count: .count, uniques: .uniques}}) | add // {})
+            | .clones += ($c.clones | map({(.timestamp[0:10]): {count: .count, uniques: .uniques}}) | add // {})
+          ' "$F" > "$F.tmp" && mv "$F.tmp" "$F"
+
+      - name: 提交
+        run: |
+          git config user.name "traffic-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats/traffic-history.json
+          if git diff --cached --quiet; then echo "无新增数据，跳过提交"; exit 0; fi
+          git commit -m "流量统计留存（自动抓取 $(date -u +%F)）"
+          git push
