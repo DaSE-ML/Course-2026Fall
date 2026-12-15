@@ -1,10 +1,10 @@
-# 课程仓流量留存：GitHub 只保留过去 14 天的访问/克隆数据，过期即丢。
-# 每月 1 号、15 号（UTC 01:00 = 北京 09:00）抓一次完整 14 天窗口，按日合并去重后
-# 提交到 stats/traffic-history.json；相邻两次抓取的窗口首尾衔接，长期拼出连续曲线。
+# 课程仓流量留存：GitHub 只保留过去 14 天的访问/克隆数据，且最新 1-2 天有聚合滞后。
+# 每周一（UTC 01:00 = 北京 09:00）抓一次完整 14 天窗口，按日合并去重后提交到
+# stats/traffic-history.json；相邻两次抓取的窗口重叠 7 天，GitHub 数据滞后一两天也不漏天。
 #
 # 【下学期使用说明】（2026 秋季学期于 2026-12-31 结束，之后本任务自动停止抓取）
 #   1. 恢复采集：把下面 END_DATE 改成新学期的结束日期即可，其余不用动；
-#   2. 调整频率：改 on.schedule 的 cron（traffic 窗口 14 天，抓取间隔 ≤14 天即无缝衔接）；
+#   2. 调整频率：改 on.schedule 的 cron（traffic 窗口 14 天，抓取间隔 ≤7 天即可充分重叠）；
 #   3. 手动补抓：仓库 Actions 页选本 workflow → Run workflow；
 #   4. 数据格式：stats/traffic-history.json 里 views/clones 按日聚合 {count, uniques}。
 #
@@ -17,7 +17,7 @@ name: traffic-stats
 
 on:
   schedule:
-    - cron: "0 1 1,15 * *"
+    - cron: "0 1 * * 1"
   workflow_dispatch: {}
 
 permissions:
