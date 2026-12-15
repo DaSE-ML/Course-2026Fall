@@ -1,42 +1,214 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>延伸阅读与参考资源</title><link rel="stylesheet" href="../lessons/assets/portal.css"></head><body><main class="doc-main"><header class="doc-header"><a class="back" href="../index.html">← 返回课程目录</a><div class="doc-nav"><a class="btn btn-sm btn-ghost" href="../README.html">环境与运行</a><a class="btn btn-sm btn-ghost" href="resources.html">资料来源</a></div></header><h1 id="延伸阅读与参考资源">延伸阅读与参考资源</h1>
-<p>下列为课堂可能引用的公开学习资源，<strong>不要求</strong>注册全部平台，也不以完成整套在线课程为作业条件。不能访问海外网站时，以本仓库各章 <code>notebook.html</code>（阅读版）和课堂材料为准。</p>
-<p><strong>分讲次清单</strong>：各讲对应的其他学校课件、官方教程、数据集与补充阅读，见 <a href="机器学习课程参考外链.md">机器学习课程参考外链</a>（课前预习 / 课后复习按讲次查阅）。</p>
-<h2 id="推荐参考按主题选读">推荐参考（按主题选读）</h2>
-<table>
-<thead>
-<tr class="header">
-<th>来源</th>
-<th>适合什么时候看</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="https://www.deeplearning.ai/specializations/machine-learning">吴恩达 Machine Learning Specialization（MLS）</a></td>
-<td>监督学习、回归、分类、正则化等概念</td>
-<td>免费旁听即可；不要求完成全部章节或付费作业</td>
-</tr>
-<tr class="even">
-<td><a href="https://inria.github.io/scikit-learn-mooc/index.html">scikit-learn MOOC</a></td>
-<td>数据划分、预处理、Pipeline、交叉验证、线性模型与树</td>
-<td>公开材料可阅读；完整测验需 FUN-MOOC 注册（非必需）</td>
-</tr>
-<tr class="odd">
-<td><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn 官方文档与示例</a></td>
-<td>查 API、对照课堂实验</td>
-<td>与第 1–12 讲实验环境一致时，数字可与课件核对</td>
-</tr>
-<tr class="even">
-<td><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face 课程第 1 章（选读）</a></td>
-<td>延伸阅读：预训练模型背景</td>
-<td>只需 pipeline 推理概念；微调等章节为拓展</td>
-</tr>
-</tbody>
-</table>
-<h2 id="使用说明">使用说明</h2>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>延伸阅读与参考资源</title><link rel="stylesheet" href="../lessons/assets/portal.css"><style>
+.reading-tools { margin: 1.5rem 0; }
+.reading-tools label { display: block; font-weight: 650; }
+.reading-search { display: flex; gap: .5rem; }
+.reading-search input { flex: 1; min-width: 0; padding: .55rem .75rem; border: 1px solid #8194aa; border-radius: 6px; font: inherit; }
+.reading-topics { display: flex; flex-wrap: wrap; gap: .4rem .85rem; margin-top: .85rem; }
+.reading-section { scroll-margin-top: 1rem; }
+.reading-entry { padding: .75rem 0 1rem; border-bottom: 1px solid #d5dfe9; }
+.doc-main .reading-entry h3 { margin: 0; }
+.reading-entry ul { padding-left: 1.35em; margin-bottom: 0; }
+.reading-entry li { margin: .65rem 0; }
+.reading-entry li p { margin: 0; }
+.reading-slide, #reading-status { font-size: .88em; color: #52657a; }
+.reading-entry a { overflow-wrap: anywhere; }
+</style></head><body><main class="doc-main"><header class="doc-header"><a class="back" href="../index.html">← 返回课程目录</a><div class="doc-nav"><a class="btn btn-sm btn-ghost" href="../README.html">环境与运行</a><a class="btn btn-sm btn-ghost" href="resources.html">资料来源</a></div></header>
+<h1>延伸阅读与参考资源</h1>
+<p>各章的补充教材、论文与官方教程。可按主题跳转，也可搜索资源名称、摘要或讲次。</p>
+<div class="reading-tools" id="reading-search-tools" hidden><label for="reading-search">搜索延伸阅读</label><div class="reading-search"><input type="search" id="reading-search" placeholder="例如 Bootstrap、折外预测或第 8 讲"><button type="button" class="btn btn-sm btn-secondary" id="reading-clear" disabled>清除</button></div><p id="reading-status" role="status"></p></div>
+<nav class="reading-topics" aria-label="延伸阅读主题">
+<a href="#courses">教材与公开课程</a>
+<a href="#data-optimization">数据处理与优化</a>
+<a href="#probability-evaluation">概率模型与预测评价</a>
+<a href="#generalization">泛化、重采样与新环境</a>
+<a href="#trees-ensembles">树模型与集成方法</a>
+<a href="#kernels-networks">SVM、核技巧与神经网络</a>
+</nav>
+<section class="reading-section" id="courses"><h2>教材与公开课程</h2>
+<article class="reading-entry"><h3>统计学习教材</h3>
 <ul>
-<li>外链仅作补充阅读，<strong>考核与实验提交以本课程仓库中的课件与 notebook 为准</strong>。</li>
-<li>使用 AI 工具写代码时，仍需自己解释数据划分、指标含义和实验结论。</li>
-<li>引用外部资料请在报告或作业中注明出处（课程名、URL、访问日期）。</li>
-</ul>
-</main></body></html>
+<li><a href="https://www.statlearning.com/">ISLP 教材与 Python 实验</a><p>从线性回归和分类讲到重采样、树模型与 SVM，各章配有 Python 实验。</p></li>
+<li><a href="https://hastie.su.domains/ElemStatLearn/">The Elements of Statistical Learning</a><p>可查阅样条、正则化、Boosting 等方法的数学推导和算法细节。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>公开机器学习课程</h3>
+<ul>
+<li><a href="https://inria.github.io/scikit-learn-mooc/index.html">scikit-learn MOOC</a><p>用交互练习演示如何把预处理和模型装进 Pipeline，再使用交叉验证比较模型。</p></li>
+<li><a href="https://www.deeplearning.ai/specializations/machine-learning">Machine Learning Specialization</a><p>用视频和编程练习演示梯度下降、逻辑回归、决策树与集成。</p></li>
+</ul></article>
+</section>
+<section class="reading-section" id="data-optimization"><h2>数据处理与优化</h2>
+<article class="reading-entry"><h3>预处理与数据泄漏</h3>
+<a class="reading-slide" href="../lessons/02-first-workflow/slides.html#14">第 2 讲 p14</a>
+<ul>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html">Common pitfalls</a><p>用示例比较切分前后拟合缩放、特征筛选对评估的影响，并展示如何用 Pipeline 避免泄漏。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>随机梯度下降</h3>
+<a class="reading-slide" href="../lessons/03-regression-gd/slides.html#15">第 3 讲 p15</a>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/sgd.html">SGD 用户指南</a><p>解释 SGD 如何按样本更新参数，并对照分类器、回归器可选的损失、惩罚和学习率。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>特征选择</h3>
+<a class="reading-slide" href="../lessons/06-model-selection/slides.html#37">第 6 讲 p37</a>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/feature_selection.html">Feature selection</a><p>用 API 示例说明方差筛选、单变量评分、基于模型筛选与递归特征消除的区别。</p></li>
+</ul></article>
+</section>
+<section class="reading-section" id="probability-evaluation"><h2>概率模型与预测评价</h2>
+<article class="reading-entry"><h3>最大似然与分类</h3>
+<a class="reading-slide" href="../lessons/04-classification-probability/slides.html#12">第 4 讲 p12</a>
+<ul>
+<li><a href="https://cs229.stanford.edu/notes_archive/cs229-notes1.pdf">Stanford CS229 讲义</a><p>从伯努利分布写出二分类似然，取对数后推导 Logistic 回归的目标与更新规则。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>拉普拉斯平滑与日出问题</h3>
+<a class="reading-slide" href="../lessons/04-classification-probability/slides.html#20">第 4 讲 p20</a>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Laplace%27s_rule_of_succession">Laplace’s rule of succession</a><p>推导成功 s 次、失败 f 次后，下次成功的预测概率为何可写作 (s+1)/(s+f+2)。</p></li>
+<li><a href="https://en.wikipedia.org/wiki/Sunrise_problem">Sunrise problem</a><p>把继承法则用到日出这个思想实验，并讨论将历史记录当作重复试验的局限。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>Softmax 与注意力计算</h3>
+<a class="reading-slide" href="../lessons/04-classification-probability/slides.html#25">第 4 讲 p25</a>
+<ul>
+<li><a href="https://arxiv.org/abs/1805.02867">Online normalizer calculation for softmax</a><p>推导单次扫描中如何同时更新最大值和归一化分母，以便稳定计算 Softmax。</p></li>
+<li><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a><p>用分块计算和在线归一化减少 GPU 内存读写，同时保持注意力计算精确。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>概率校准与概率评分</h3>
+<a class="reading-slide" href="../lessons/05-metrics-cost/slides.html#13">第 5 讲 p13</a>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/calibration.html">Probability calibration</a><p>展示怎样按预测概率分箱并绘制可靠性图，也介绍如何用独立数据拟合 sigmoid 或 isotonic 校准器。</p></li>
+</ul></article>
+</section>
+<section class="reading-section" id="generalization"><h2>泛化、重采样与新环境</h2>
+<article class="reading-entry"><h3>Bootstrap 与重采样</h3>
+<a class="reading-slide" href="../lessons/06-model-selection/slides.html#12">第 6 讲 p12</a>
+<ul>
+<li><a href="https://islp.readthedocs.io/en/stable/labs/Ch05-resampling-lab.html">ISLP Resampling Methods 实验</a><p>带代码演示 Bootstrap 怎样估计统计量的标准误，包括资产配置比例和回归系数两个例子。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>偏差、方差与差分隐私</h3>
+<a class="reading-slide" href="../lessons/06-model-selection/slides.html#24">第 6 讲 p24</a>
+<ul>
+<li><a href="https://www.teach.cs.toronto.edu/~csc311notes/bias_variance_decomposition/bv.html">多伦多大学偏差与方差推导</a><p>用平方损失逐步拆分偏差平方、方差和不可约误差。</p></li>
+<li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2006/03/dmns06.pdf">Calibrating Noise to Sensitivity in Private Data Analysis（TCC 2006）</a><p>定义敏感度并推导如何据此设置拉普拉斯噪声的尺度。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>更多超参数搜索方法</h3>
+<a class="reading-slide" href="../lessons/06-model-selection/slides.html#34">第 6 讲 p34</a>
+<ul>
+<li><a href="https://optuna.readthedocs.io/en/stable/reference/samplers/generated/optuna.samplers.GPSampler.html">Optuna GPSampler</a><p>解释如何用高斯过程拟合参数与验证分数的关系，再决定下一组候选。</p></li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.differential_evolution.html">SciPy differential_evolution</a><p>说明差分进化怎样用种群中候选之间的差异产生新候选。</p></li>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.dual_annealing.html">SciPy dual_annealing</a><p>给出模拟退火变体的温度、重启机制与局部搜索参数。</p></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.HalvingGridSearchCV.html">HalvingGridSearchCV</a><p>展示如何先用少量资源评估候选，淘汰表现较差的组合，再给保留者追加资源。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>早停与模型保存</h3>
+<a class="reading-slide" href="../lessons/06-model-selection/slides.html#35">第 6 讲 p35</a>
+<ul>
+<li><a href="https://lightning.ai/docs/pytorch/stable/common/early_stopping.html">Lightning EarlyStopping</a><p>说明怎样用监控指标、最小改进量和容忍次数决定停止条件。</p></li>
+<li><a href="https://lightning.ai/docs/pytorch/stable/common/checkpointing_intermediate.html">ModelCheckpoint</a><p>说明怎样按监控指标保存最好的若干个 checkpoint，并获取最佳文件路径。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>少样本学习与元学习</h3>
+<a class="reading-slide" href="../lessons/06-model-selection/slides.html#39">第 6 讲 p39</a>
+<ul>
+<li><a href="https://arxiv.org/abs/1904.04232">A Closer Look at Few-shot Classification</a><p>在一致的骨干网络下比较少样本方法，展示简单基线以及跨域测试的结果。</p></li>
+<li><a href="https://proceedings.neurips.cc/paper/2017/hash/cb8da6767461f2812ae4290eac7cbc42-Abstract.html">Prototypical Networks for Few-shot Learning</a><p>用每一类支持样本在嵌入空间中的均值建立原型，再按距离给查询样本分类。</p></li>
+<li><a href="https://proceedings.mlr.press/v70/finn17a.html">MAML</a><p>学习一组初始参数，使模型对新任务做几次梯度更新后就能取得较好表现。</p></li>
+<li><a href="https://arxiv.org/abs/1803.02999">Reptile</a><p>对采样任务执行几步训练，然后将共享初始化向更新后的参数移动。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>分布偏移与真实部署</h3>
+<a class="reading-slide" href="../lessons/06-model-selection/slides.html#40">第 6 讲 p40</a>
+<ul>
+<li><a href="https://d2l.ai/chapter_linear-classification/environment-and-distribution-shift.html">D2L Environment and Distribution Shift</a><p>用示例区分输入分布、标签比例和标签条件分布如何变化。</p></li>
+<li><a href="https://proceedings.mlr.press/v139/koh21a.html">WILDS（ICML 2021）</a><p>给出医院、地理位置和时间等真实环境变化下的评估数据集及划分方式。</p></li>
+</ul></article>
+</section>
+<section class="reading-section" id="trees-ensembles"><h2>树模型与集成方法</h2>
+<article class="reading-entry"><h3>树算法与增益率</h3>
+<a class="reading-slide" href="../lessons/07-trees-ensembles/slides.html#24">第 7 讲 p24</a>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/tree.html#tree-algorithms-id3-c4-5-c5-0-and-cart">sklearn 树算法说明</a><p>对比 ID3、C4.5、C5.0 和 CART 所用的分裂方式与任务设定。</p></li>
+<li><a href="https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume4/quinlan96a.pdf">Quinlan 的 C4.5 论文</a><p>解释 C4.5 如何用分裂信息归一化信息增益，以减弱偏好多分支的倾向。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>梯度提升与不同损失</h3>
+<a class="reading-slide" href="../lessons/07-trees-ensembles/slides.html#35">第 7 讲 p35</a>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/ensemble.html#mathematical-formulation">梯度提升数学说明</a><p>写出梯度提升目标，给出负梯度拟合、叶子值更新及不同回归损失的说明。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>AdaBoost</h3>
+<a class="reading-slide" href="../lessons/07-trees-ensembles/slides.html#36">第 7 讲 p36</a>
+<ul>
+<li><a href="https://www.schapire.net/papers/FreundSc96.pdf">Experiments with a New Boosting Algorithm（ICML 1996）</a><p>给出 AdaBoost 的权重更新和分类器组合步骤，并展示早期实验结果。</p></li>
+<li><a href="https://scikit-learn.org/stable/modules/ensemble.html#adaboost">sklearn AdaBoost</a><p>介绍 scikit-learn 的 AdaBoost 分类器用法，以及基学习器如何接收样本权重。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>梯度提升框架与联邦学习</h3>
+<a class="reading-slide" href="../lessons/07-trees-ensembles/slides.html#38">第 7 讲 p38</a>
+<ul>
+<li><a href="https://xgboost.readthedocs.io/">XGBoost</a><p>查看正则化梯度提升、树构建方法和 CPU/GPU 使用教程。</p></li>
+<li><a href="https://catboost.ai/docs/">CatBoost</a><p>查看类别特征的处理方式和训练参数。</p></li>
+<li><a href="https://lightgbm.readthedocs.io/">LightGBM</a><p>了解按叶生长、直方图算法及叶子大小约束。</p></li>
+<li><a href="https://github.com/Xtra-Computing/thundergbm">ThunderGBM</a><p>查看 GPU 加速的梯度提升树和随机森林实现。</p></li>
+<li><a href="https://github.com/Xtra-Computing/FedTree">FedTree</a><p>查看横向与纵向联邦学习下的梯度提升树实现。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>Stacking 与 Deep Ensembles</h3>
+<a class="reading-slide" href="../lessons/07-trees-ensembles/slides.html#39">第 7 讲 p39</a>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/ensemble.html#stacked-generalization">Stacking 原理与 API</a><p>演示如何用基模型的折外预测训练元模型。</p></li>
+<li><a href="https://proceedings.neurips.cc/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html">Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles（NeurIPS 2017）</a><p>用独立训练的多个神经网络估计预测不确定性，并比较分布变化下的表现。</p></li>
+</ul></article>
+</section>
+<section class="reading-section" id="kernels-networks"><h2>SVM、核技巧与神经网络</h2>
+<article class="reading-entry"><h3>SVM 的拉格朗日对偶</h3>
+<a class="reading-slide" href="../lessons/08-svm-kernels/slides.html#11">第 8 讲 p11</a>
+<ul>
+<li><a href="https://cs229.stanford.edu/summer2022/cs229-notes3.pdf">Stanford CS229 SVM 讲义</a><p>从最大间隔约束出发推导对偶目标，解释支持向量和内积怎样进入预测公式。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>更多核函数</h3>
+<a class="reading-slide" href="../lessons/08-svm-kernels/slides.html#25">第 8 讲 p25</a>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/metrics.html#pairwise-metrics-affinities-and-kernels">Pairwise metrics, Affinities and Kernels</a><p>汇总多项式、高斯、拉普拉斯、卡方、余弦和 sigmoid 核的公式及输入条件。</p></li>
+</ul></article>
+<article class="reading-entry"><h3>感知机、XOR 与反向传播</h3>
+<a class="reading-slide" href="../lessons/08-svm-kernels/slides.html#26">第 8 讲 p26</a>
+<ul>
+<li><a href="https://mitpress.mit.edu/9780262630221/perceptrons/">Perceptrons（1969）</a><p>讨论单层感知机能表达哪些模式，以及它的表达限制。</p></li>
+<li><a href="https://doi.org/10.1177/030631296026003005">感知机争论史（1996）</a><p>从当时的研究争论与学科背景回顾感知机的历史。</p></li>
+<li><a href="https://gwern.net/doc/ai/nn/fully-connected/1986-rumelhart.pdf">Learning Internal Representations by Error Propagation（1986）</a><p>用 XOR 等例子展示反向传播如何让隐藏单元学到有助于预测的表示。</p></li>
+</ul></article>
+</section>
+<script>
+(() => {
+  const search = document.querySelector('#reading-search');
+  const clear = document.querySelector('#reading-clear');
+  const status = document.querySelector('#reading-status');
+  const sections = Array.from(document.querySelectorAll('.reading-section'), section => ({
+    section,
+    shortcut: document.querySelector('.reading-topics a[href="#' + section.id + '"]'),
+    entries: Array.from(section.querySelectorAll('.reading-entry'), entry => ({
+      entry,
+      text: (section.querySelector('h2').textContent + ' ' + entry.textContent)
+        .normalize('NFKC').toLowerCase(),
+    })),
+  }));
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+  function filter() {
+    const terms = search.value.trim().split(/\s+/).map(normalize);
+    let matches = 0;
+    sections.forEach(({section, shortcut, entries}) => {
+      let visible = 0;
+      entries.forEach(({entry, text}) => {
+        entry.hidden = !terms.every(term => normalize(text).includes(term));
+        if (!entry.hidden) visible++;
+      });
+      section.hidden = visible === 0;
+      shortcut.hidden = section.hidden;
+      matches += visible;
+    });
+    clear.disabled = !search.value;
+    status.textContent = matches ? '显示 ' + matches + ' 项主题' : '没有匹配的主题。';
+  }
+  search.addEventListener('input', filter);
+  clear.addEventListener('click', () => {
+    search.value = '';
+    filter();
+    search.focus();
+  });
+  document.querySelector('#reading-search-tools').hidden = false;
+  filter();
+})();
+</script></main></body></html>
