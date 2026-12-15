@@ -1,0 +1,323 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>回归分析 · 实验阅读版</title><style>body{margin:auto;padding:1.2rem;max-width:64rem;color:#172e40;font:20px/1.7 system-ui,sans-serif}nav{font-size:16px;margin-bottom:2em}a{color:#145e90}pre,.out{overflow:auto;max-width:100%}pre{background:#f2f5f7;padding:1em;font: .88em/1.55 monospace}table{border-collapse:collapse;font-size: .9em}td,th{padding:.3em .6em;border:1px solid #cad5dc}img{height:auto;max-width:100%}math[display=block]{overflow-x:auto;padding:.25em 0}h1,h2,h3,h4{line-height:1.35}h2{margin-top:2em}.cell{overflow-x:auto}details{margin:.6em 0} @media print{pre{white-space:pre-wrap}nav{display:none}}</style><nav><a href="../../index.html">课程目录</a> · <a href="slides.html">本讲课件</a> · <a href="notebook/10-linear-regression.ipynb" download>下载实验</a></nav><main><section class="cell"><h1>Tutorial : Multiple Linear Regression Model</h1>
+<h2>实验前的准备</h2>
+<p>本次实验我们载入一些Python的安装包，如下：</p></section><section class="cell"><pre><code>import os # 修改工作目录
+
+import numpy as np
+import pandas as pd
+import scipy.stats as stats
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+import statsmodels.api as sm
+from statsmodels.formula.api import ols
+from statsmodels.stats.anova import anova_lm
+from scipy.stats import f
+from scipy.stats import t
+
+from sklearn import datasets, linear_model
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn import preprocessing</code></pre></section><section class="cell"><p>设置数据目录，如下：</p></section><section class="cell"><pre><code></code></pre></section><section class="cell"><h2>背景</h2>
+<p>记录了一个班级22名学生在某门课程的两次预试成绩<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>X</mi><mn>2</mn></msub></mrow></math>和最后的期末成绩<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>Y</mi></mrow></math>。</p>
+<h2>数据</h2>
+<p>数据集Data_3是我们本次使用的数据，具体形式如下所示。</p></section><section class="cell"><pre><code>print(&#x27;Data 3 is shown as follows: \n&#x27;, pd.read_csv(&quot;data/Data_3.csv&quot;))</code></pre><pre>Data 3 is shown as follows: 
+     X1  X2   Y
+0   78  73  68
+1   74  76  75
+2   82  79  85
+3   90  96  94
+4   87  90  86
+5   90  92  90
+6   83  95  86
+7   72  69  68
+8   68  67  55
+9   69  70  69
+10  91  89  91
+11  79  75  75
+12  89  84  81
+13  93  97  91
+14  87  77  80
+15  91  96  94
+16  86  94  94
+17  91  92  97
+18  81  82  79
+19  80  83  84
+20  70  66  65
+21  79  81  83
+</pre></section><section class="cell"><p>在Data_3数据集中共有22名学生的三次考试成绩，包括：两次预试成绩和期末考试成绩。</p></section><section class="cell"><h2>任务</h2>
+<p>在本次实验中，我们需要解决以下四个问题：</p>
+<ol>
+<li>建立多元线性回归模型，描述前两次预试成绩和最后的期末成绩之间的关系。</li>
+<li>将数据中心化后，再次拟合线性回归模型，比较与任务1.中的模型进行比较。</li>
+<li>利用两次预试成绩来预测期末成绩是否合理？</li>
+<li>倘若有两位同学——张三同学和李四同学，不在这22名学生之中。张三同学的前两次预试的成绩分别为88分和92分，李四的前两次预试的成绩分别为46分和60分，请给出他们的期末成绩的点预测和区间预测。</li>
+</ol>
+<p>注：本实验中的显著性水平为  𝛼=0.05 。</p></section><section class="cell"><h2>解决方案</h2>
+<h3>参数设置</h3></section><section class="cell"><pre><code>alpha = 0.05
+
+x01 = np.array([[88, 92]]) # 张三的成绩
+x02 = np.array([[46, 60]]) # 李四的成绩</code></pre></section><section class="cell"><h3>数据导入</h3></section><section class="cell"><pre><code>Data = pd.read_csv(&quot;data/Data_3.csv&quot;)
+print(Data.head())</code></pre><pre>   X1  X2   Y
+0  78  73  68
+1  74  76  75
+2  82  79  85
+3  90  96  94
+4  87  90  86
+</pre></section><section class="cell"><pre><code>n = Data.shape[0]
+p = Data.shape[1] - 1
+print(&quot;The number of instances is &quot;, n)
+print(&quot;The number of features is &quot;, p)</code></pre><pre>The number of instances is  22
+The number of features is  2
+</pre></section><section class="cell"><h3>Task 1: 建立多元线性回归模型，描述前两次预试成绩和最后的期末成绩之间的关系</h3>
+<p>多元线性回归模型形如
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>&#x003B2;</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mn>1</mn></msub><msub><mi>x</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B2;</mi><mn>2</mn></msub><msub><mi>x</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003F5;</mi><mrow><mi>i</mi></mrow></msub><mo>&#x0002C;</mo><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mo>&#x022EF;</mo><mo>&#x0002C;</mo><mi>n</mi></mrow></math>
+其中，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003B2;</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003B2;</mi><mn>2</mn></msub></mrow></math>分别是未知参数，而<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003F5;</mi><mrow><mi>i</mi></mrow></msub></mrow></math>是误差项，且满足<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>E</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003F5;</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn></mrow></math>和<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mi>a</mi><mi>r</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003F5;</mi><mrow><mi>i</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>&#x003C3;</mi><mn>2</mn></msup></mrow></math>。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math>表示样本量。</p>
+<p>我们可以用矩阵的形式来写这个模型，即
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x1D432;</mi><mo>&#x0003D;</mo><mi>&#x1D417;</mi><mrow><mi mathvariant="bold">&#x003B2;</mi></mrow><mo>&#x0002B;</mo><mrow><mi mathvariant="bold">&#x003F5;</mi></mrow></mrow></math>
+其中，
+- 响应变量构成的向量为<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x1D432;</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><msub><mi>y</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><msub><mi>y</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd><mo>&#x022EE;</mo></mtd></mtr><mtr><mtd><msub><mi>y</mi><mi>n</mi></msub></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002C;</mo></mrow></math>
+- 自变量/特征构成的矩阵<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>&#x1D417;</mi><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><msub><mi>x</mi><mrow><mn>11</mn></mrow></msub></mtd><mtd><msub><mi>x</mi><mrow><mn>12</mn></mrow></msub></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><msub><mi>x</mi><mrow><mn>21</mn></mrow></msub></mtd><mtd><msub><mi>x</mi><mrow><mn>22</mn></mrow></msub></mtd></mtr><mtr><mtd><mo>&#x022EE;</mo></mtd><mtd><mo>&#x022EE;</mo></mtd><mtd><mo>&#x022EE;</mo></mtd></mtr><mtr><mtd><mn>1</mn></mtd><mtd><msub><mi>x</mi><mrow><mi>n</mi><mn>1</mn></mrow></msub></mtd><mtd><msub><mi>x</mi><mrow><mi>n</mi><mn>2</mn></mrow></msub></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002C;</mo></mrow></math>
+- 待估参数向量为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="bold">&#x003B2;</mi></mrow><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><msub><mi>&#x003B2;</mi><mn>0</mn></msub></mtd></mtr><mtr><mtd><msub><mi>&#x003B2;</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><msub><mi>&#x003B2;</mi><mn>2</mn></msub></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002C;</mo></mrow></math>
+- 误差向量为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="bold">&#x003F5;</mi></mrow><mo>&#x0003D;</mo><mo>&#x00028;</mo><mtable><mtr><mtd><msub><mi>&#x003F5;</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd><msub><mi>&#x003F5;</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd><mo>&#x022EE;</mo></mtd></mtr><mtr><mtd><msub><mi>&#x003F5;</mi><mi>n</mi></msub></mtd></mtr></mtable><mo>&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></p></section><section class="cell"><p>已知参数向量的估计为
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover accent="true"><mrow><mrow><mi mathvariant="bold">&#x003B2;</mi></mrow></mrow><mo>&#x0005E;</mo></mover><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msup><mi>&#x1D417;</mi><mi>&#x02032;</mi></msup><mi>&#x1D417;</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msup><mi>&#x1D417;</mi><mi>&#x02032;</mi></msup><mi>&#x1D432;</mi><mo>&#x0002E;</mo></mrow></math></p></section><section class="cell"><pre><code>## Method 1: Matrix Calculus
+Data1 = sm.add_constant(Data)
+Data1_value = Data1.values
+X = Data1_value[:,0:(p+1)]
+y = Data1_value[:,-1]
+beta_hat_1 = np.linalg.inv(X.T @ X) @ (X.T @ y)
+# A @ B &lt;=&gt; np.dot(A,B) matrix multiply
+
+print(&quot;The estimates of the parameters are \n&quot;, 
+      np.around(beta_hat_1,4))</code></pre><pre>The estimates of the parameters are 
+ [-14.5005   0.4883   0.672 ]
+</pre></section><section class="cell"><pre><code>## Method 2: 「statsmodels」 package
+model1 = ols(&quot;Y~X1 + X2&quot;,Data).fit()
+beta_hat_2 = model1.params
+#print(&quot;The estimates of the parameters are \n&quot;, 
+#      round(model.param(),4))
+print(&quot;The estimates of the parameters are \n&quot;, 
+      round(beta_hat_2,4))</code></pre><pre>The estimates of the parameters are 
+ Intercept   -14.5005
+X1            0.4883
+X2            0.6720
+dtype: float64
+</pre></section><section class="cell"><pre><code>## Method 3: 「scikit-learn」package
+model2 = linear_model.LinearRegression()
+X_without_intercept = X[:,1:3]
+model2.fit(X_without_intercept, y)
+beta_hat_3 = np.append(np.array(model2.intercept_),model2.coef_)
+print(&quot;The estimates of the parameters are \n&quot;, 
+      np.around(beta_hat_3,4))</code></pre><pre>The estimates of the parameters are 
+ [-14.5005   0.4883   0.672 ]
+</pre></section><section class="cell"><h3>Task 2: 将数据中心化后，再次拟合线性回归模型，比较与任务1.中的模型进行比较。</h3></section><section class="cell"><pre><code>## 中心化
+X_center = preprocessing.scale(X_without_intercept, with_mean = True, with_std=False)
+y_center = preprocessing.scale(y, with_mean = True, with_std=False)
+# with_mean = True (default), with_std = True (default)
+
+print(X_center) 
+
+print(&quot;The sample means of centered features are &quot;, np.around(np.mean(X_center,axis=0),4))
+print(&quot;The sample mean of centered response is &quot;, np.around(np.mean(y_center,axis=0),4))</code></pre><pre>[[ -4.27272727  -9.86363636]
+ [ -8.27272727  -6.86363636]
+ [ -0.27272727  -3.86363636]
+ [  7.72727273  13.13636364]
+ [  4.72727273   7.13636364]
+ [  7.72727273   9.13636364]
+ [  0.72727273  12.13636364]
+ [-10.27272727 -13.86363636]
+ [-14.27272727 -15.86363636]
+ [-13.27272727 -12.86363636]
+ [  8.72727273   6.13636364]
+ [ -3.27272727  -7.86363636]
+ [  6.72727273   1.13636364]
+ [ 10.72727273  14.13636364]
+ [  4.72727273  -5.86363636]
+ [  8.72727273  13.13636364]
+ [  3.72727273  11.13636364]
+ [  8.72727273   9.13636364]
+ [ -1.27272727  -0.86363636]
+ [ -2.27272727   0.13636364]
+ [-12.27272727 -16.86363636]
+ [ -3.27272727  -1.86363636]]
+The sample means of centered features are  [0. 0.]
+The sample mean of centered response is  0.0
+</pre></section><section class="cell"><pre><code>model3 = linear_model.LinearRegression()
+model3.fit(X_center, y_center)
+beta_hat_4 = np.append(np.array(model3.intercept_),model3.coef_)
+print(&quot;The estimates of the parameters are \n&quot;, 
+          np.around(beta_hat_4,4))</code></pre><pre>The estimates of the parameters are 
+ [-0.      0.4883  0.672 ]
+</pre></section><section class="cell"><p>当然，同学们可以尝试采用其他方式得到回归模型中参数的估计。</p></section><section class="cell"><h3>Task 3: 利用两次预试成绩来预测期末成绩是否合理？</h3>
+<h5>第一步，我们需要检验回归模型是否显著。</h5>
+<h5>第二步，我们需要检验各个回归参数是否显著。</h5>
+<h4>随堂提问：我们该如何解决？</h4></section><section class="cell"><pre><code>model1.summary()</code></pre><div class="out"><table class="simpletable">
+<caption>OLS Regression Results</caption>
+<tr>
+  <th>Dep. Variable:</th>            <td>Y</td>        <th>  R-squared:         </th> <td>   0.886</td>
+</tr>
+<tr>
+  <th>Model:</th>                   <td>OLS</td>       <th>  Adj. R-squared:    </th> <td>   0.874</td>
+</tr>
+<tr>
+  <th>Method:</th>             <td>Least Squares</td>  <th>  F-statistic:       </th> <td>   74.07</td>
+</tr>
+<tr>
+  <th>Date:</th>             <td>Thu, 03 Dec 2026</td> <th>  Prob (F-statistic):</th> <td>1.07e-09</td>
+</tr>
+<tr>
+  <th>Time:</th>                 <td>20:48:11</td>     <th>  Log-Likelihood:    </th> <td> -59.840</td>
+</tr>
+<tr>
+  <th>No. Observations:</th>      <td>    22</td>      <th>  AIC:               </th> <td>   125.7</td>
+</tr>
+<tr>
+  <th>Df Residuals:</th>          <td>    19</td>      <th>  BIC:               </th> <td>   129.0</td>
+</tr>
+<tr>
+  <th>Df Model:</th>              <td>     2</td>      <th>                     </th>     <td> </td>   
+</tr>
+<tr>
+  <th>Covariance Type:</th>      <td>nonrobust</td>    <th>                     </th>     <td> </td>   
+</tr>
+</table>
+<table class="simpletable">
+<tr>
+      <td></td>         <th>coef</th>     <th>std err</th>      <th>t</th>      <th>P>|t|</th>  <th>[0.025</th>    <th>0.975]</th>  
+</tr>
+<tr>
+  <th>Intercept</th> <td>  -14.5005</td> <td>    9.236</td> <td>   -1.570</td> <td> 0.133</td> <td>  -33.831</td> <td>    4.830</td>
+</tr>
+<tr>
+  <th>X1</th>        <td>    0.4883</td> <td>    0.233</td> <td>    2.096</td> <td> 0.050</td> <td>    0.001</td> <td>    0.976</td>
+</tr>
+<tr>
+  <th>X2</th>        <td>    0.6720</td> <td>    0.179</td> <td>    3.748</td> <td> 0.001</td> <td>    0.297</td> <td>    1.047</td>
+</tr>
+</table>
+<table class="simpletable">
+<tr>
+  <th>Omnibus:</th>       <td> 0.910</td> <th>  Durbin-Watson:     </th> <td>   1.778</td>
+</tr>
+<tr>
+  <th>Prob(Omnibus):</th> <td> 0.634</td> <th>  Jarque-Bera (JB):  </th> <td>   0.703</td>
+</tr>
+<tr>
+  <th>Skew:</th>          <td>-0.410</td> <th>  Prob(JB):          </th> <td>   0.704</td>
+</tr>
+<tr>
+  <th>Kurtosis:</th>      <td> 2.696</td> <th>  Cond. No.          </th> <td>1.29e+03</td>
+</tr>
+</table><br/><br/>Notes:<br/>[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.<br/>[2] The condition number is large, 1.29e+03. This might indicate that there are<br/>strong multicollinearity or other numerical problems.</div></section><section class="cell"><pre><code>anova_lm(model1)</code></pre><div class="out"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>df</th>
+      <th>sum_sq</th>
+      <th>mean_sq</th>
+      <th>F</th>
+      <th>PR(&gt;F)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>X1</th>
+      <td>1.0</td>
+      <td>2094.748060</td>
+      <td>2094.748060</td>
+      <td>134.084181</td>
+      <td>4.721301e-10</td>
+    </tr>
+    <tr>
+      <th>X2</th>
+      <td>1.0</td>
+      <td>219.512807</td>
+      <td>219.512807</td>
+      <td>14.050948</td>
+      <td>1.360752e-03</td>
+    </tr>
+    <tr>
+      <th>Residual</th>
+      <td>19.0</td>
+      <td>296.830042</td>
+      <td>15.622634</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></section><section class="cell"><p>从上表可知，
+- <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math>检验统计量可以计算为74.07，其<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>值为<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.07</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>9</mn></mrow></msup></mrow></math>。因此，我们认为回归模型是有意义的。
+- 对于不同的特征，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>t</mi></mrow></math>检验统计量分别为<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2.096</mn></mrow></math>和<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3.748</mn></mrow></math>，其<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math>值均不大于<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.05</mn></mrow></math>。因此，我们认为这两个特征都是有意义的。</p>
+<h4>随堂提问：除了两个检验统计量之外，我们还能从上表中得到什么信息？</h4></section><section class="cell"><h3>Task 4: 预测</h3>
+<p>我们可以先画一张图来看一下，用于训练模型的数据与用于测试的数据之间的关系。</p></section><section class="cell"><pre><code>plt.scatter(X[:,1],X[:,2],color = &quot;green&quot;)
+plt.scatter(88, 92, color=&#x27;orange&#x27;, label=&quot;张三&quot;)
+plt.scatter(46, 60, color=&#x27;blue&#x27;, label=&quot;李四&quot;)
+
+plt.title(&#x27;Plot of scores in two tests&#x27;)
+plt.xlabel(&#x27;Scores in Test 1&#x27;)
+plt.ylabel(&#x27;Scores in Test 2&#x27;)
+plt.axis(&#x27;square&#x27;)
+plt.annotate(&quot;S Zhang&quot;, (88+0., 92+1))
+plt.annotate(&quot;S Li&quot;, (46+0.3, 60+1))</code></pre><pre>Text(46.3, 61, &#x27;S Li&#x27;)</pre><img alt="实验绘图结果" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcQAAAHGCAYAAADql/sUAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjEsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvctoD+AAAAAlwSFlzAAAPYQAAD2EBqD+naQAAQnxJREFUeJzt3Qd0VFW3wPENoZfQQXrvTQGpIr2D0kQURRAEQSVYUPH5qWDBggKCgD71oygdRERElCaoICJIR0VKgIAgJfQS7lv7DHfeTHomM8mU/2+tWcncuXNzczOZPafsszNYlmUJAAAhLmN6nwAAAP6AgAgAAAERAAAHWogAABAQAQBwoIUIAAABEQAAB1qIAACISCauAtLK7NmzJXv27NK1a1e/uuhXrlyR7777Tg4cOCBZs2aVRx55RELZ6dOnZfr06dK+fXupUqVKep8OkGYIiEi1RYsWyaFDh5z3s2XLJmXKlJHmzZub723vvvuuFCxY0KOA+Nlnn0l4eLjcddddXv2LXbx4UerVqycZMmSQli1bSr58+STUHT9+XJ588knzt/JWQDxx4oR8/vnn0rFjR6lUqZJXjhkI5+NvvzcSR0BEqk2ePFnWrVsnQ4YMMfdPnTolL730kgkyc+fONYExtd58800TZL0dELXVunv3bjl48KCUKlXKq8cOVPnz55eIiAipWrWq14555MgRE2RvueUWvwgMaXU+/vZ7I3EERHiFdoWOHz/e7ZNxzZo15d5775XIyEjJkiWLX17pv/76SzJmzEgwdFG4cGG3vyUQKgiI8IlChQpJ9+7dZcqUKfL777/L7bffnuC+169fl7Vr18qff/4pOXLkkCZNmkj58uXdWqD//vuv6Dr09ht13rx5pV+/fomeQ2LH1WNNmDBBfvrpJ3PfPm7Dhg3NLSFbt26V7du3m2NXr15d6tevH+9++jv/9ttvppWsv7vum5LfWU2bNs1cx06dOsm2bdtk48aNUrFiRWeL+9KlS7J69WrTus2TJ4/p8tWWiKurV6+afbRLW1t+er4lS5ZM8RjisWPHZM6cOdKlSxcpXbq0LF++XA4fPiw1atSQO+64I9Hj7du3z3Qbqm+++cYcS+l1btCggUyaNEnq1KljroFNexaioqLkoYcecnZj62tg5syZccY2T548KatWrTJfixcvbq5D7ty5PTof1799aq9vcn6OJ38f+A6zTOEzmTNndr75J+SPP/4wLckHHnjABKdZs2ZJ5cqVZdiwYSZoKX1DunbtmnmD0okvetOuqMQkdVy96XGio6Od3+vtzJkz8R4vJiZGevbsKc2aNZNly5aZYw4fPty8iZ89e9Zt/E3fOBs3bixffPGF/PDDD3LffffJgAEDUvQ7q9dee03++9//yogRI8xj+qa/ZMkS89i3335rupCfeuop2bRpkwmeZcuWlY8++sj5/L1790q5cuVMl90vv/wiCxYskFatWsno0aOTNYb466+/OrfptdFt+vtoQNIx3RUrVpjrMXjw4CTHaY8ePersOXC91vqBYcaMGW7npH/rgQMHmp+nv6dNr7tuu3HjhnPbxx9/bAL0O++8Y873+eefN9dFA7Yn52PzxvVN6ud4+veBD2n5JyA1WrVqZeXJk8dt26VLl6zy5ctbuXLlss6fP2+21a1b12rXrp1zn+vXr1tVq1Y1+x0/fty5fcaMGRoVrPfff9+5rXr16lanTp2SdT4pOW5ERIQVFhaW5DG//vpr89yffvrJbfvPP/9snT592nm/cePGVtGiRa0//vjDbb8VK1ak+Nx0Hz3W2LFjnduioqKsPXv2WNmzZ7cefPBB69q1a87HJk6caGXMmNHatGmTuX/fffdZlStXtq5evercR/f/7rvvEv1dd+/ebc5l5syZbr+nbqtRo4b1119/Obe/8847ZvuWLVsSPaY+rvvNnj07zmPPP/+8+X30NaPWrl1r9q1Zs6bVv39/5376+xYrVsx5f8OGDeb3HTp0qHXjxg2zTX/Xzp07Wzlz5rQOHTrk0fl48/om9nM8/fvAd2ghwmupC9rtqLeXX35Z6tata7rUpk6dKjlz5oz3OdplqBNann32WTNuZXvwwQfl1ltvlQ8++MCjc/HFcbUbUV2+fNltu3Z9afet+vHHH02Lb+TIkaZr01WbNm08OjdtDWnr0KZddhMnTnRe70yZ/n/UY+jQoeaYn3zyifOctWWrLS6b7t+6dWvxlHbfunbt9u3b1/l7eUqvjbb+dWKW0hQY7WLWa6Lf277//nu3c//www/N76MtaW1p2r0SOgHrwoULptvXE2l1fX3x90HqMIYIr9A3bu0OUprL9/jjj5vxphIlSiT4nJ07d5qvt912W5zHdJt2F+qbhd31mly+OG7nzp1Nt2bbtm3NG5Z2i2r3lh7PfjPesmWL+ZrQuKIn56YzPWOf5+bNm00Q1q5WZXcB603TXPbs2WO269+gR48eputP/xbavanBp2jRouIpHTN0pWOc+iaeVBd2YrTbWcdRtZtSz0+DoH7Vm35w0A8QGjh0TNH+YGFfS/3dYqfKVKtWzbwGd+zY4dH5pNX19cXfB6lDQIRPZpkmh77JmRehy6dw5wvz5jbX8aL0PK5OqtAJNQsXLjQtFW2d6Ju1TgpZunSpydlL7Od6em4FChSIs58GTJ0ZqzNkY7v77rvNG6zdmtM37/nz55sWnLY0teWk5/3666+LJ3LlyuV2Xz8MhIWFmckhntLg1bRpUzMmqeNrOhaovQy1a9c2LTLdbl8T19aTXsv4rqN9Tva1Tqm0ur6++PsgdQiISDd2t6K2AGK3mHbt2mVm2+mbpdI3KF8cNyW0ddCnTx9zsyd56JuafhDQbjttmdgzTLXL2Ffnpj9H30jHjh2baPBV+uatk3L0pkFLJ8C88cYbpjsyLVehServpy2jZ555xszK1GB25513msCmAVBbjBoQdSKS6yxPvZY6yUi7W/UDmU17KnRCS+xu6+Sejzevb1K/t7/8feDAGCLSjb7ZFStWTN577z3zpmbTaeg6Hte/f3/nNm0p6LR7bx83ufQN8ty5c3G6+vQNzx5X1G5U7eLUMazY56rBzlvnpmNZ+txXXnklzmM641VTOZTOjnSluaB2d27ssVBfs8dLE/ob2l2hr776qrmu9rizdlGvWbPGzG517S5VmpKhgS92z4R+ONFApkHFk/Px5vVN7Of4098HDrQQkW60JTRv3jyz+ox2PeqSbjo9Xae461JXL7zwgnPfbt26mS4lXUFFp78nloeYkuMml45XtWvXzrRcdCxRu9V0mryubvPEE0+YfbRls3jxYtNq1LG2Xr16mS5PfePT1BPNRfPGuelEHt3/0UcfNYFU8xL1zVSn8WtQ1YlM2jrSySE6rqljU9ry1AUSdKKJPYEnLWnLrlGjRiY9QieTaNeraz6etv6KFCliUj70b2zTIKjdiPb3rjT9Q6/X//zP/5icz1q1apnAqQFUc1cTW2knsfPx5vVN7Of4098HDhl0qunN7wGPaPK9JhaPGTMm0f20VaSf/GPnrekbhY7N6Sdv7frS8SSdsBKbjtVpcvr58+fNmJ2+ESYmOcfVXMH169ebdVaToi3Er776ynR36hukdq1pYIs96UW7vnQ/fbPT/TQxv0OHDik+Nx1H0kTzhAK/JqJrl6HmNeqkFA3UOvnHdVavtmw1f1H/PjoBpkWLFiYJPjH//POPs9vO7vrVXNBx48aZfEoNXq60u0/zLvVDS2J0fFCT+zVhXT9QaEDTm2tOoU6Eeeyxx9y6O7Wlps/Vc9LfMzZdKEG7r/V6aOtbP2Toh6akJHU+3rq+if0cT/4+8B0CIgAAjCECAODApBoAAAiIAAA40EIEAICACACAAy1EAABIzP9/ujSU1i7TwqL2Ys0AgMCgKfWaK6y5qClZ6tEVK9XcpMGQStUAENh0xZ/EquwkhoB4k7YM7YsZHh7uvb8OAMDnoqOjTaPGfi/3BAHxJrubVIMhAREAAlNqhryYVAMAAAERAAAHWogAABAQAQBwoIUIAAABEQAAB1qIAAAQEAEAcKCFCAAAAREAAAdaiAAAEBABAHCghQgAAAERAAAHWogAABAQAQBwoIUIAAABEQAAB1qIAAAQEAEAcKCFCAAAAREAAAdaiAAAEBABAHCghQgAAAERAAAHWogAABAQAQBwoIUIAAABEQAAB1qIAAAQEAEAcKCFCAAAAREAAAdaiAAAEBABAHCghQgAAAERAAAHWogAABAQAQBwoIUIAAABEQAAB1qIAAAQEAEAcKCFCAAAAREAAAdaiAAAEBABAHCghQgAAAERAAAHWogAABAQAQBwoIUIAAABEQAAB1qIAAAQEAEAcKCFCAAAAREAAAdaiAAAEBABAHCghQgAAAERAACHTOIH1qxZI3v27JG77rpLihUrFufxq1evysqVK+X48eNSs2ZNqVu3rkf7AADglwHxq6++kmeffVZy5swpmzdvlipVqsQJiCdOnJCWLVuagFerVi158skn5d5775WpU6emaB8AAPw2IGbNmlUWLVokuXPnlpIlS8a7z8iRI83XLVu2SI4cOUzgvP3226VLly7SqVOnZO8DAIDfTqpp27atVK1aNcHHb9y4IfPmzZP+/fubQKe0K7Rx48YyZ86cZO8DAEBAjCEmJDIyUs6dOyfVqlVz2673f/3112TvE58rV66Ymy06Otrr5w8ACBx+nXZhB6m8efO6bc+XL5/zseTsE58xY8ZInjx5nLeEumwBAKHBrwNi9uzZzVdtAbrSQGd3jyZnn/jouOPZs2edN21pAgBCl193mZYuXVqyZMki+/fvd9uu9ytUqJDsfRKa0KM3AAD8voWYOXNmad++vZkcY1mW2Xb06FFZvXq1yVlM7j4AACQlg2VHkXSwd+9eE7jOnDljujA1f7BSpUpSr149c1OasK8zRu+44w5p2LChzJgxQwoXLiyrVq2STJkyJXufpGgXq44lavdpeHi4T39vAIB3eeM9PF1biKdOnZKtW7fKgQMHZPDgwXLx4kVz/9ixY859NFl/27ZtJtDpKjTPPPOMfP/9926BLjn7AADgty1Ef0ILEQACV8C3EAEA8BcERAAACIgAADjQQgQAgIAIAIADLUQAAAiIAAA40EIEAICACACAAy1EAAD8vfwTACC4xdyIkXWH1knUuSgpmruoNC3VVMIyhqXLuRAQAQDpYtHuRRKxPEIORx92bisRXkImtJ8g3at2T/PzocsUAJAuwbDnvJ5uwVAdiT5ituvjaY2ACABI825SbRlaErfYkr1t+PLhZr+0REAEAKQpHTOM3TKMHRQjoyPNfmmJgAgASFM6gcab+3kLAREAkKZ0Nqk39/MWZpkCAFKdIpGS9Al9TGeT6gSa+MYRM0gG87jul5YIiACAVKVIqJSkT2ig1Md0NqkGP9egqPfV+Pbj0zwfMYNlWXHDcwiKjo6WPHnyyNmzZyU8PDy9TwcA/C5FworVmosdzGI/phb0WpBgTmF8QbZkeEkTDFOah+iN93ACohcvJgAEm5gbMVJmQplEZ4UmxO763B+xP8HWnrdWqvHGezhdpgAAj1MkEuOaPtG8TPN499Hgl9BjaY1ZpgAAn6Y+pHX6hKcIiAAAn6Y+pHX6hKfoMgWAEKrokFJNk0iRSEx6pU94ioAIACFU0SGlwpJIkbDv+1P6hKfoMgWAEKro4InuVbub9Ini4cXdtmtgX9hrobnF91hiKRf+iLSLm0i7AJCW6QrJSUkI1pVqfIG0CwAIgooO/pJ2kJTEUiT8KX3CU3SZAkAIVXRAwgiIABBCFR2QMGaZAoAP+LqiQ3qP2QUjWogA4MN0BdcUBG+lJOjsVJ2w02J6C7l/0f3mq973p1mrFy9elAceeED2798vgYJZpjcxyxSAL3izokNSlSdUSlMdYmJiZMGCBbJx40a5evWq3HrrrXLfffdJzpw5491/9uzZ8vXXXyd4vHvuuUfuvvtuOXPmjOTLl082bdok9erVE19jlikA+DkNTndXvtsr3ZvaTarBNb4uWN2mQXH48uHm5yXn+NeuXZN27drJwYMH5ZFHHpG8efPK5s2b5Y033pC1a9dKyZIl4zyncuXKJojGtnDhQlm8eLF06dJFAhVjiADgY95KSfB2Ksfq1avNbd++fVKuXDnn9n///VeyZMkS73Pq1Kljbq60Fbh8+XIZPHiw3HvvvW6PXblyRaZMmSLbtm2TW265RR577DEpWLCg8/EhQ4bIuXPnJGPGjCYAd+/eXerWrevW9Tpo0CB58cUXzbkmdBxt3aonnnhCKlWqJH379pWXX35Zhg8fLrVq1ZLkYAwRAAKEt1M5Tp8+bb5mz57dbXuBAgUkd+7cyTrGsWPHpFu3bqZbdOLEiXEe7927t+zevdt0xWpAa9KkiWmZ2lq1aiXt27c3XzWoNW/eXL766ivn47rt888/lzZt2iR6nIcffth81WCoQVgfnz59uhw9elSSixYiAIRoKkfr1q2laNGi0rRpU+nXr580atTI3HLkyJGs52uw6tGjh2ndaZdp5syZ4+yjrbv//Oc/zvHFQoUKyc8//yx33nmn2dazZ0+3/QsXLiyvv/56nK7XxI6zYcMGWbp0qbOFqAWCS5cuLQMHDpSUoIUIAAGWyhF71qpNt+uEneSmcmhLcOvWraYVt3jxYunYsaPkz5/fBJ9Lly4l+fyhQ4fKli1bzHM1kMWnRYsWzu/12Pozjxw54tx28uRJee+990zXqc5K/eabb2Tv3r0pOs6PP/4oFSpUcNtfu15TioAIACGcyqGB7LXXXpNff/3VdKFOnTrVdDVqKy0xkyZNkk8++UQ+/vjjOGOKrrJly+Z2X1uT9qQc7W6tWbOmrFy5UqpWrSpt27Y1x9IxxZQcR4OqTghylSdPHrNPStBlCgABxK48EV9JKU9TOWw5cuQwXafz5s0zaRgJWbNmjTz55JMyYsQIuf/++z3+eUuWLJFcuXK5pXFMnjw5xccpVaqUHD7sPtlI79+4cSNFxyEgAkCIpnJoisWFCxec43l2a0tncibU5agpGjqGp+OPb775pqRGWFiY+fnaPasTezR3Mb6JOUnp3LmzmU3qaty4cSk+DgERAEI0lUOT77WVp0GuWrVqYlmWrFu3TmrXri2jRo2K9zm6vwZNDWaa2hCbzu7U8cDk0MD67rvvmm5TvWmrVNM//vzzzxT9Hpqu8dJLL5nUjK5du5ogq61dPUe9JRcr1dzESjUAQpUGxO3bt5vvdXJKlSpVEu0ujd096UoDWuPGjU1KxNy5c50TdWw6G1XHCcuWLWvua4rEDz/8IGfPnjWBWLtQNa3C7opN7nHs93Ad/9TgXqJECTODVif9aKpGchAQbyIgAkDg0oUBOnToYAKrpl08//zzMm3aNImMjIw3HSQ+dJkCAALe33//bb5qy1KDoCbka0J/coOhooV4Ey1EACHjRozIiXUil6JEshcVKdRUJBkTchIrOZXe5ajs9/A5c+aYpd1uu+0201JMCVqIABBKIheJbI4QuegyDpijhEjdCSIlu6eoaoemeth5kQk9lpo0EE9ot2lKA6GNFuJNtBABhEQwXKdLpcWulnEzyb/pgniDYmIlp+KrvGE/5kk5qvR8D2elGgAIlW5SbRnGG8Bubts83LFfCkpOJcR+TMtR6TECAQERAEKBjhm6dpPGYYlcjHTsl4KSU4lxLUcVCAiIABAKdAKNB/tFJbOUVGK8cYy0QEAEgFCgs0k92K9oMktJJcYbx0gLBEQACAWaWqGzSRMoHSW6PUdJx34pKDmVmJSWowq4gHj8+HGT56E1qy5fvhzn8dQu9goA8AHNCdTUCiN2cLt5v+74OPmIySk55c1yVAETELWQZPXq1c1KALquXI0aNcw2VyNHjvT2OQIAvEFTKjS1Ikdx9+3acmwaf8qFa8mp4uHuz9OW48JeC80tvsfSKuXCW1KUh6hBsEiRIqYwpK52PmzYMFm7dq2sWLFC6tev7zhghgxmxfRAQx4igJARxCvVnE1FHmKKAmKBAgVk9+7dpsKy0qc+/fTTpmryt99+Kw0bNiQgAgDSnDcCYoqWbtO6UtoCtOn37733nlk8tV27dqalCABAIEpRQNSqylo8MnYl5bfeeksyZsxogiIAAIEoRZNqtFLyRx99FO9jY8aMkSeeeEK8TZu/+nNr1aolpUqVkl69esmBAwfi7DdjxgypW7euKQqpi7tu27bN6+cCAIFCx/TWHFgjs7fPNl8DZfm09OT3i3u3bt3aTOD58MMPpWDBgqaLdunSpbJjxw7JnTu32WfevHnywAMPmGDdqFEjGTt2rCxatEh27dplJgElB5NqAASLxCpTBNKsT7+eVJPWtCVYtmxZ+e6770xgVDdu3DC1rl588UUzy1XVrl3bTOjRoKliYmKkWLFi8uijj8qoUaOS9bMIiACCQWKVKVSgpUIkV9BXu7AT/3PkyOHcpmOV2bJlM+keSn957R61A6Y9+adly5ZmvBMAQkVyKlMEUvWJtObXAbFixYpSqVIlee211+TMmTOmdThx4kSJjIyUo0ePmn3sr7G7RvV+VFTCC8peuXLFfKJwvQFAIEuqMkWgVZ8IiIAY36SW5DyWUtrS+/LLL01LUbtJc+XKZbpPu3Xr5kz+t7/qvq4yZcpkAmhCdBKQNq/tW8mSJb123gCQHpJbVSJQqk8EREDUcT1PHvNElSpVZNWqVXL+/Hn5999/ZcmSJWY91dKlS5vHCxUqZL6eOHHC7Xl6334sPrrEnHa32jdtdQJAIEtuVYlAqT4R0F2mFy5ccBvv8yZt8WXPnt0Ero0bN0rnzp3Ndg16GoTXr1/vtv8PP/wgDRo0SPB4WbNmNQOvrjcACGRJVabwZfWJmCBI80hRYv7zzz8f7/dKuyd/++03ufXWW713diIyZcoUqVOnjlkrVYNhnz59zPf33Xefcx+dbfrKK6/IPffcY3IRNTVDxxYHDx7s1XMBAH9mV6bQWaYa/Fwn1/iy+sSiIEnzSFFA/PXXX+P9XunybToJRtc29aYWLVrIoEGDTLBVmpivAU9bjLaIiAj5559/zExTnSxTvHhxk4eoE3IAIJTYlSniC1AaDL0doBYlkOZxJPqI2R5IaR4e5SH27t3b1ERMS5cuXTLdnJp2kRBtpWq3rZ2wnxLkIQIIJmlRfSLmRoyUmVAmwZmt2irVQLw/Yr/PK1+k+eLetlmzZpmqF1WrVjX3//zzT5k+fbqUL19e+vXr57YAuLfo+GFSNFh6EgwBINhoAGpeprnfpHk09/G5eINHAXHChAlmjO6dd94xKRGtWrWSvHnzmm3Hjh2jSDAAhICoIEvzyOjpRJehQ4ea7zUlQpupv//+uyxbtszURgQABL+iQZbm4VFAPHz4sEmUtwNily5dTDdpzZo1nSvHAACCW9N0TPPwm4Cos0k/++wzM7Nz7ty50rZtW+dYoj4GAAidNA8VOyj6Ms3DrwLi6NGj5fHHHzfrherEGi0crLTahFaYAACEVppH8fDibtu15RhIKRepKv906tQpM4FGl1azUyG0AkWTJk3ccgQDBWkXAODfaR4hXQ8xLREQASBwpWs9xMWLF5vJNNWrV3due/vtt80C3AAABBqPAqIm4T/88MNmVumuXbvckue1rBIAAIHGoy5TbRVqoV6tSq/pFvYh9u/fL3fccYccOXJEAg1dpgAQuNKty3Tfvn3SqFEj873rMm0FChSQkydPenQiAACkJ48CYtGiRWXPnj1xAuK3334r5cqV897ZAQDgzwFRyzHpGKIW5dWAqC3GDz74wGwnDxEAEIhSlDBYsGBB0yX63HPPyZkzZ0z9wZiYGKlQoYJkyZJFnnzySVOsFwCAoJ5U4zqBRp07d0527Nhh6hDWqFHDDGgGKibVAEDgSrd6iDatPWhPrgEAIJClOCAuXbo0yX06d+7s6fkAABAYAVFXp0kKq8EBAII+IEZFBUblYwAAfBoQ7cLAAAAEE48X9wYAIGQDYrt27Xx3JgAABEpAXL58ue/OBACAdESXKQAABEQAABxoIQIAkNql29T169fjbMuUKdWHBQDA/1uIf//9t3To0MEsoJo5c+Y4NwAAAo1HTbkBAwZIWFiYTJ8+XfLly+f9swIAIBAC4qZNm0wrsXDhwt4/IwAAAqXLtFixYqYGIgAAIR0QBw8eLM8995xcunTJ+2cEAEg3MTdiZM2BNTJ7+2zzVe+HigyWB7Waypcvb7pMs2bNKsWLF5cMGTK4Pf7XX39JKFZbBoBAtmj3IolYHiGHow87t5UILyET2k+Q7lW7S7C/h3s0hjhixAiPfhgAwH+DYc95PcUS9zbSkegjZvuCXgv8PiimSwsxGNFCBBCqtFu0zIQybi1DVxkkg2kp7o/YL2EZwyRY38NZqQYAQty6Q+sSDIZKW42R0ZFmv2CWKaWFgY8dO5ZkkWDdBwAQGKLORXl1v6APiGPHjo33ewBAYCuau6hX9wtUjCHexBgiAB1L025BbQnpm3/TUk39dszMF2OIR6KPxJlUE0pjiKzCDQABnnKQWhrkJrSfYGaTavBzDYp6X41vP95vg6G3MKkGQMizUw5iTyyxUw708WDXvWp3k1pRPLy423b9UBAKKReKLtOb6DIFQlMwpBx4U0yAdhvTZQoAaZhy0LxM86C/3mEZw0Li9/Ral+nx48dlwoQJzvtTpkyRMmXKSKtWreTIkSPePD8A8ClSDpCqgPj0009LkSJFzPdHjx6Vp556SoYMGSK5c+c2jwFAoCDlAKmaZfrtt9/KpEmTzPfLly+XNm3amOoXUVFRUrt2bU8OCQDpQsfIdIwwqZQD3S9Qx9fgw4B4/fp1uXz5svn+u+++M12lKnv27HL16lVPDgkAfp1y8OXeL0M2LSNUeNRl2rRpU1MT8b333pMvv/xSunTpYrZv2LBBGjdu7O1zBIB0TTlQoZ6WEQo8SruIjIyUYcOGycGDB2Xo0KEycOBAs7179+7y7LPPSsOGDSXQkHYBIL4uUUVaRmi8h5OH6MWLCSD4aNX4FtNbJLnf6odWh2y6gj9I9/JP+oO3bNmSmkMAgF8jLSN0ZPQ0EPbs2VPy5s0rderUcW7XLtONGzd68/wAIF2RlhE6PAqIzz//vGme7ty50237oEGDZPTo0d46NwDwyTihdoPO3j7bfNX7yUnLsGecxqbbS4aXdI43IsTSLnRm6c8//yylS5d2296gQQPTcgSAYKloQSWI0OFRC/HUqVNSoEAB832GDP//qenChQtu9wEgGCpaUAkiNHg0y7RJkyYm3aJPnz4SFhYmMTGOLoeIiAjZtWuXSdYPNMwyBYKXtypasFKN/0q3ahdvvPGGdO7cWdatWycaT0eNGmWWc/vtt99kzZo1Hp0IAPh7RYtQrgQRCjzqMm3WrJkJfKdPn5ayZcvKtGnTpGjRovLjjz8GZFI+gOBG6gR81kL8+OOPzeo0c+fO9eTpAJCmSJ2Az8YQs2TJIpcuXTLjh2nhn3/+cbZIS5UqJa1bt5bMmTO77aPno5U3tFZjzZo1zThnSjCGCAT/GGJSFS2SGkOE/0q3lWqqVq2aZivULF682HTLfvLJJ2aMUmsv6s/XOoy2Y8eOya233iovvfSS6ba9++67pV+/fmlyfgD8n506oWLnE7pWtCAYhjaPWohaC3HChAny8ssvS7Vq1UyL0VWNGjW8doLa2qtfv74JiHZLsHz58qbL1l4EQIPf1q1bTbWNbNmyybZt2+S2226TRYsWmeCYHLQQgdDMQ9Skeg2GlHAKbOk2y/SJJ54wXx988MF4H/cgxiZIg23u3Lmd97NmzWqCnh2Eb9y4IQsXLpRXX33VbFe1atUyXabz5s1LdkAEEPw06N1d+W6K/MJ7ATEqKkrSypQpU0xrcMiQIWZlnNWrV0vt2rVN+Sl16NAhOX/+vFSpUsXteXp/06ZNCR73ypUr5ub66QJA8CN1Al4NiLfccouklYwZM0qmTJnkjz/+MAsAHD582LQAbefOnTNfdaFxV/ny5XM+Fp8xY8aY/EkAAEy8Sc1l+PXXX2XmzJkyY8YM8723Xb9+Xbp27SotW7aUlStXykcffWQm8/z+++9mgXGVI0cO8zV28NMWn/1YfEaOHGn6mu2bFj0GAIQuj1qIJ06ckN69e8uqVaskV65cZpt2W2rgmjNnjhQqVMgrJ6dds0eOHJG2bds6t+nYoS4M8Msvv5j7moah44r79u2TNm3aOPfT+xUrVkzw2PocvQGAN7CsW4i2EHXNUp3tuX37dtMy05t+f/HiRfOYt+jqN9mzZ3cbC9QJO5s3b5Zy5cqZ+5qP2LFjR5k1a5aZYGOPK2reorYuASAtZq9qnmOL6S3k/kX3m696P7EFwxEkaRc6tVVzAjX9wZW2yurWrStnzpzx2gm+//77MmLECDOjVYOgLhyu3abr1693pnf8+eef0rhxY1OsWEtQaXAsU6aMWV81uYsHkHYBIDVVNGIn/Nv5jQt6LSClIw144z3co4CoY3P79++XIkWKuG3XBHkNWtpS9CbNK1yxYoX8+++/ZqZpr169JH/+/G776Ao1n3/+uXOlGu3S1ck4yUVABJBeVTQQwAGxffv2ph7i1KlTnTmCejKDBg0yrUNdQi3QEBABpNSaA2tM92hSVj+0mioZwZqYr6vUdOjQQYoVK2aWUVO7d+82k2m++eYbj04EAAINVTSCi0cBsXLlyiYAzp8/X3bu3CkZMmQwifL33HMPMzcBhAyqaAQXjwKi0pSFBx54wLtnAwABpGmppmaMMKkqGrofgjTtQie3aE3E2HSbPgYAoYAqGsHFo4A4fPhw50LarnSblmcCgFBaMFxTK4qHF3fbri1DUi4Ci0ezTHXd0IMHD5oZPa50hmmFChXk5MmTEmiYZQogNVipJkRnmWp+ny6rFjsg6jZ7tRgACCVU0QjRLlNNudCaiK4tQV3f9PHHHzePAQAQaDxqIb799tvSokULs2qM5iFqr6umYehC25999pn3zxIAAH8cQ1SXL182eYi6pqnmId52220mDzG+yTaBgDFEAAhc6bZ0WzAiIAIIJqE2ySc6rSfVaOzURb3t0kvqr7/+MtXnT58+bcot9e3b16MTAQB4rwJHxPIIt0XHNQ1kQvsJVN7w1qSaxYsXy7PPPuu8r3UQmzdvLsuWLZNTp07JgAEDZMaMGSk5JADAB+WoYlfg0NV0dDs1Gr0UECdOnOhWAPiLL76Q8+fPm/JMWpB30qRJ8sEHH6TkkAAAL3aTasswvmXk7G3Dlw83+yGVAVEn0OjkGZsGwXbt2pkqF0on1WgXKgAg7emYYUK1Ge2gGBkdafZDKgOiJuTrwKXt559/loYNG7o9HhPDJw8ASA+Uo0rDgFivXj0zgebatWum7uGePXukbdu2zsd37dol1atXT+UpAQA8QTmq1EnRLNNRo0aZADh58mSzRFvv3r3dAuC0adOkX79+qTwlAMEm1FIA0gvlqNIwIDZo0EB27Nghq1atkvz580unTp3cHm/atKn06NEjlacEIJiQApD25ah0NqnWYnSdXKP31fj24/kwkgAS828iMR/wXQpA7FmP9psz5ZHS7kNIyfCSJhhquapgFM1KNf51MQG4d5OWmVAmwVmPdjX5/RH7abH4QKh1U0enV/knAPBmCkDzMs25oF5GOao0Kv8EAEkhBQCBhoAIwCdIAUCgocsUQEilAITa2BqSj4AIIGRSAEgBQWLoMgXgMzrFX1MriocXd9uuLcO0TrmgCgSSQh7iTaRdAMHbTUkKSPCLJu0CQCBI7xQAUkCQHHSZAgh6pIAgOQiIAIIeKSBIDgIigJBJAbFnt8am23Wtz7ROAYF/ISACCJkUEBU7KFIFAjYCIoCQ4E8pIPBPpF3cRNoFEBrSOwUEvkHaBQAEWAoI/BddpgAAEBABAHBgcW8AQYdxQniCgAggqFDRAp5iDBFA0KCiBVKDgAggaLpJI5ZHxFuM2N42fPlwsx8QHwIigKCQkooWQHwIiACCAhUtkFoERABBgYoWSC0CIoCgQEULpBYBEUBQoKIFUouACCBoUNECqUG1i5uodgEED1aqCT3R0dGSJ08eOXv2rISHh3t0DFaqARB0qGgBT9BlCgAAAREAAAdaiAAAEBABAHCghQgAAAERAAAHWogAABAQAQBwoIUIAAABEQCAAGkhlihRQvLmzRvnNmLECLf9Pv30U6ldu7bccsst0qZNG9myZUu6nTPgD2t5rjmwRmZvn22+6n0AAb6W6c6dO8WyLOf9n376STp16iTt2rVzbps9e7YMGTJEPvnkE2nUqJG888470rJlS9m1a5cULVo0nc4cSB+Ldi+SiOURcjj6sHNbifASMqH9BFMNAkCQVLvo37+/rF27Vvbt2ycZMmQw22rVqiWNGzeWqVOnmvsxMTFSvHhxGTRokIwePTpZx6XaBYIlGPac11Mscf+3ziCO/5UFvRYQFBGUor1Q7cLvu0xdnTt3TubPny8DBw50BsMzZ87I9u3bpVWrVs79wsLCTAtx/fr16Xi2QNrSblFtGcYOhsreNnz5cLpPgWAIiHPmzJErV66YVqLt6NGj5muRIkXc9i1cuLDzsfjocfQThesNCGTrDq1z6yaNLyhGRkea/QAEeEDUMUIdP4xvXDBjRvdfJVOmTG5jj7GNGTPGNK/tW8mSJX1yzkBaiToX5dX9gFATMAFRJ9ds3LhRHnnkkTgtQXXy5Em37f/884/zsfiMHDnS9DXbt8jISB+dOZA2iuYu6tX9gFCTMZBah5qC0b59e7ftBQsWlHLlysm6de7dQD/88IM0aNAgweNlzZrVDLy63oBA1rRUUzOb1J5AE5tuLxle0uznCVI5EOwCIiBevXpVZs6cKQ8//LCZMBNbRESEfPzxx/Ljjz+afbU79NixYzJ48OB0OV8gPYRlDDOpFSp2ULTvj28/3uznyezVMhPKSIvpLeT+Rfebr3pftwPBIiAC4pIlS+TUqVMmIMbniSeeMEGxY8eOkiNHDtOaXLx4sVSsWDHNzxVIT5pnqKkVxcOLu23XlqOnKRd2KkfsCTtHoo+Y7QRFBIuAyEO8fPmyafkl1a2pv4rumz179hT/DPIQEUy0e1Nnk+oEGh0z1G5ST1qGehxtCSY0e1Vbnhps90fs9+j4gLd44z3c71eqUdmyZTO3pGhuoifBEAg2Gpyal2mepqkc3vh5QHoKiC5TAOmDVA6EEgIigASRyoFQQkAEkG6pHIA/ISACSJdUDsDfEBABpHkqB+CPAiLtIi2QdgGkTSoH4Ashk3YBIHhSOQB/RZcpAAAERAAAHOgyBQIUY3qAdxEQgQCkC2pHLI9wW1ZNZ31qigSzPgHPMIYIBBiqTwC+QUAEAqybVFuGuqh2bPa24cuHm/0ApAwBEQggKak+ASBlCIhAAKH6BOA7BEQggFB9AvAdZpkCAVh94kj0kXjHEe0K9olVnyBdA4gfAREIwOoTPef1NMHPNSgmp/oE6RpAwugyBUKk+gTpGkDiqHZxE9UuEGhS0vWp+5aZUCbBGap2V+v+iP1UsEBAotoFEMJSUn0iJekaVLRAqKLLFAgBpGsASSMgAiGAdA0gaQREIITSNeyZqLHp9pLhJRNN1wCCHQERCKF0DRU7KCYnXQMIBQREIER4mq4BhArSLm4i7QKhgpVqEIyio6MlT548cvbsWQkPD/foGKxUA4SYlKRrAKGELlMAAAiIAAA40EIEAICACACAAy1EAAAIiAAAONBCBACAgAgAgAMtRAAACIgAADjQQgQAgIAIAIADLUQAAAiIAAA40EIEAICACACAAy1EAAAIiAAAONBCDCCHDx+WMmXKyMGDB9P7VAAg6BAQfWjv3r0yYMAAqVu3rtSrV08effRR2bNnT4L7R0dHm4C3YsWKeB+/fv26CYbXrl3z4VkDQGgiIPqIBq5GjRqZ4DVlyhT59NNP5fbbb5devXqZwBefGzdumOddvHgx3sdLlCgh+/fvN0ETAOBdmbx8PNz05ZdfSkxMjEybNk0yZnR87qhVq5b0799fMmTI4NF1OnbsmDRv3lzWrl0rpUuX5loDgBfRQvSRzJkzy+XLl+OM92lw9DQg0mUKAL5DQPSRPn36SOXKlaVGjRpy1113yZgxY2Tjxo1iWZavfiQAIBUIiD4SHh4umzdvlpkzZ5qxv/nz55sxxTvvvDPBMUQAQPohIPq427R79+4yefJk+e233+Tnn3+WX3/9VcaNG+fLHwsA8AABMQ01aNBAKlasKIcOHUrLHwsASAYCoo989tln8v7778u///5r7uvY4cKFC2X37t3SokULX/1YAICHCIg+okFPcwarVq0qBQsWNGOKw4YNkzfeeEMeeOCBRJ87aNAgk2voetNUCwCA72SwmPZo6ESXPHnyyNmzZ03w8iZtJWbNmlVy5cqV6H6amJ9Qd2qRIkXMmKQu36aTdDJlIoUUALz5Hs67ahooUKBAsvbTHMWkVqFhlRoA8I2ACYh//vmn6TbMkSOHdOrUyXwScKXLnX399ddy/PhxqVmzpjRr1izNzi0mRmTdOpGoKJGiRUWaNhUJC0uzHw8ACJUxxJEjR8ptt90mq1evNremTZvK33//7Xw8KipKateuLa+//rrJ/bvnnnuSHKfzlkWLtNWmY4Yi99/v+Kr3dTsAIHD4fQtxxowZ8u6778pPP/1kKkbYAVCXMbM999xzkjt3bpPnp2N1O3bsMAGyZ8+e0rVrV5+dmwa9nj11Bqn79iNHHNsXLBDp3t1nPx4AEEqTajSw6aLYuuJLfHQBbe0+1dZhRESEc7t2mRYvXlxmzZrlkwFZ7SbVluDhw/E/rsuVlighsn8/3acAEAiTavy6y/TChQuyfft2k8Kgrb8PPvhAvvjiCzl//rxzn8jISLOfrhvqqkqVKibnLyFXrlwxF9D1lhI6ZphQMFT6MSMy0rEfAMD/+XVAPH36tElo127Txx57THbu3Glaghr8du3aZfY5d+6c+Zo3b1635+p9+7H46GLb+mnCvpUsWTJF56YTaLy5HwAgffl1QNQZperSpUtmDVBdE3TTpk1Svnx5GTFihNs+sVt42mzOmTNnohN1dB/7pi3NlNDZpN7cDwCQvvw6IObPn18KFSpkxgPtIrtaS1CL5NotRC2UqxNp9u3b5/Zcva/rhiZEn6P9zK63lNDUCh0jTKi0oW7XRqfuBwDwf34dEJVWi9BWoatffvlFKlWqZL7XFVs0L/Hzzz83K72oAwcOmJzFbt26+ey8NM9wwgTH97GDon1//Hgm1ABAoPD7Wab//POPNG7c2HSTNmnSxBTZ1Qk2mo+oM1Dt1qDuown59evXlzlz5pjW4bJlyyQsmRnyns5Q0tQLndzqOsFGW4YaDEm5AIDAmWXq9wFR6azS2bNny8GDB6VUqVLSo0ePOMuhnThxwuxjr1SjyfnJDYapvZisVAMA6StkAmKgL+4NAPCtoM9DBAAgrRAQAQAgIAIA4EALEQAAAiIAAAFS/imt2JNtU7rINwAg/dnv3alJnCAg3mQvBJ7SRb4BAP71Xq7pF54gD/EmXfbt6NGjptCwrpcaKJ+INIDrwuTkTnJteO3wfxXK7zuWZZlgWKxYMefa1ylFC/EmvYAldLXuAOTJ4uShgmvD9eG1Ezr/W3k8bBnamGUKAAABEQAAB1qIAUxrOr788svmK7g2vHb4v+J9J3WYVAMAAC1EAAAc6DIFAICACACAA3mIfu7w4cNy4MABt21hYWHSqFGjOPseP35cDh06JGXLlpWCBQtKKDl9+rT8/fffUrFixXhzo65fvy47d+6UTJkySbVq1QJm8YXU2Lx5s1y6dCnO9vz585tr4OrYsWMm0bpcuXJSoEABCRUXLlyQffv2mf+p8uXLS7Zs2eLsE4qvHTvRXd9PTp48KZUrV5ZcuXJJfKKiosz7lF4/fW0FNAt+bcyYMVauXLmsJk2aOG9t2rRx2+fGjRvW0KFDraxZs1rVqlUzX5977jkrFFy+fNl65JFHrOzZs1t16tSxSpYsaY0dO9Ztn40bN1olSpQwjxUpUsSqVKmStXv3bivY3XvvvW6vm8aNG+sij1b//v2d+1y/ft0aMGCAlS1bNudr56WXXrJC5X8rZ86cVo0aNayKFSta+fLls6ZNm+a2z08//WQVL17cvHYKFy5sValSxdq7d68V7Hbs2GHVrl3b/L/UqlXLCg8Ptz788EO3ffS1069fP7fXzqhRo6xARkAMgH/aunXrJrrP1KlTrdy5c5sXsR0AsmTJYs2dO9cKdvoPWbZsWevAgQPm/tWrV93+cTVgajAcNGiQuR8TE2Pddddd5p881KxatcoExLVr1zq3jR8/3sqbN6/zTX7dunVWpkyZrC+//NIKZtu2bTPXYv78+c5tb775phUWFmadPn3a3L948aJVrFgx82HTDgAdO3Y0H7yCXdWqVa1u3bqZ/yf7g4G+p/zyyy/OffSDZ/78+a2//vrL3F+zZo25fl9//bUVqAiIARAQ9ZPa1q1bTavGfoG6ql+/vgkMrjp37my1a9fOCmb6j5ghQwZr3rx5Ce6zZMkS88YXGRnp3LZhwwazbdOmTVYo6dOnj2kdu9IPBo8++qjbttatW1t33323FcxWrlxpXgOHDx92btMPA7rt77//NvcXLVpkXl9Hjx517rN+/Xqzz5YtW6xgdfToUfM7Llu2LM77jPbG2LRV+Pjjj7vt07x5c6tHjx5WoGKWaQDYvn273H///dK6dWspUqSITJ8+3fmYfqj5/fffpW7dum7PqV+/vmzZskWC2apVq8x4TseOHc04q14HHRNypddAr5nrOrX16tUzzwv26+PqzJkzsmjRInnkkUec265du2bGxkLxtdOsWTPzuhk4cKAsW7ZMFi9eLE8++aQMGTLEjMErvQa6UHTRokXdro39WLDKmzevWdv5yJEjzm0xMTFmnFnHpdXly5dl9+7dQffaYVKNn6tTp4789ddfzn/SSZMmycMPPywVKlSQJk2amABw5cqVOBMh9P6pU6ckmGl1Eh3EHzp0qKxZs8ZUKtm/f7+MHj1ann76abOPXoPY10YnUOg/fbBfH1ezZs0yk0Meeugh57azZ8+aN7pQfO3oa+Dxxx+XwYMHy4gRI+Tq1atmxad+/fo594nvtZM5c2bzOgvm65M9e3YZNGiQvPDCC+YDt1a20A/hWuXCriKhH7D0sWB77RAQ/Vzbtm3d7us/8dSpU2XevHkmIOo/qP2JzZXOLsySJYsEM/3ddQZcvnz5TAtRW31ffPGFdO/eXRo2bOi8PrGvjdJtwX59XH3yySfStWtXKVSokHNbKL92fv75Z+ncubN5vdx1111m28SJE6V58+ayZ88eKVWqVEi/diZNmmQ+jH/77bcmEOq10mCnvTLB/NqhyzQAaReg3Z2hn2pd79v0vv5TB7MyZcqYr/op354K361bNylcuLCsW7fO3C9durRJR9GWkE0/weo/brBfH9vWrVvlt99+c+sutUvlaEs5FF872k2q3eh2MFSPPvqoaSl+//33zteOdhNqrVTbP//8Y7qag/36hIWFmdfLggULZMWKFTJs2DDzGqpRo4Z5XHtmtKUcbK8dAqKfiz0m9u+//7q9MFWbNm3kq6++ct7XN/+lS5ea7cGsZcuWJjfM9Z9SC4TqJ1q7JaTjrnoNV65c6dznyy+/NJ9wdRwpFHz88cfmw4Nei9h0m+trR7tVv/7666B/7ejrQz8YXbx40S2fTv937NeOXgN9LWl3vOtrR1tAd955pwSzS7HyV3VccMOGDdK3b19zXz+AtmrVSpYsWeLcRz8o6AeNgH7tpPesHiSuYcOG1quvvmqmMs+cOdPMCixXrpx14sQJ5z579uwxaReaT6azKnv37m0VKFDAOnToUNBf3pEjR5rr8fnnn1tfffWVmSGp98+ePevcR/PuNPXis88+sz7++GOTZvDCCy9YoeDSpUsmv+61115LMP0gR44cZqapvnZ0hqDm20VFRVnB7NixY+b3bNu2rfm9FyxYYNKbNN1A0y1sDz74oFWqVCnz+vrf//1fK0+ePCGRp/nuu+9aw4YNs7755hvro48+sooWLWoNHDjQbR+daav5v4899pi5hl27drVuueUW6/jx41agotqFn9PB6w8++MCMeehg9+233y6PPfaY5MyZ020/nS347rvvysGDB82KEc8++6yZeBPsdGBfB/x1BqV+ur/tttvkqaeeclsxQ1s9OiayfPly06LUsbQBAwaExIoj69evl5EjR8rcuXPNjMn46OzccePGmVVJdEUSfe3Yk7iCmfYsvP/++7Jjxw7zutAxM+0a1DFp11aPvnZ0LE336dGjh5l4E+yvnRs3bshHH31keg9y5Mhhfu977703zu+tLcfx48eblWr0tfPcc8+ZruZARUAEAIAxRAAAHJhUAwAAAREAAAdaiAAAEBABAHCghQgAAAERAAAHWohAkNP1N+fMmWMWMQCQMBLzgURWCbJrLOrasYG6aLGuxdmiRQuz6oqutpJSmzZtkn379iW6T69evZylgVJq48aNJlhrhZKkaFUT3V9XJKpUqZJHPw9ICOWfgHjoslXPPPOMVK1a1VQT0aXxqlSpYhbKdi0YGwi0+ocuu+VpwNLlueyyP0pLj2lhWF0i0KZLe3l6/ClTppjl9RILiLt27TJ1C/Wr1sF86623CIjwOgIiEIuuB6tFh7WGoGtBXV3PUqtpuAZELc6sLRbd3qBBAylYsKDbsU6fPm3WodW1IfUNP/bjGly0coJWF9DWqK4/a1cy0bJVv/zyi+TKlcuss6nlmlzpz9TWm7b86tWrF6dYq01/pq7faq9DqQHlxx9/lHvuuces46mtLg38rgHOlRaL1ZtNSwLpWrBaLsmVnr8WaNaW9K233honQOpj+sFCA7S28LTiiJam0u16fbRb167AEfs6aTFjrWavVe71+YBPpPfq4oC/0RX+9V8jMjIy0f3Wr19vFStWzKpUqZLVoUMHq0yZMtYXX3zhfHzx4sWmColWLLnjjjtMVQmtuOEqLCzMat++vVW2bFmre/fu1vz58832t956y1RWaNeundWsWTNTvUQrntg2bNhg5c+f3xy7Y8eO5mdrRYb4rF692vw+165dM/e1KkjmzJnNz23QoIH5GVmyZLEmT56crOuj5zxlyhTn/TNnzlitWrUyVSG6dOliVahQwZyXa0WWF1980QoPD7c6depkNWnSxKpTp4514MABcz303EuXLm3de++95qbVWxKj12LcuHHJOlcgJQiIQCxHjhwxZW20nM3GjRudgcSVlpfSN2YtkXPjxg2z7dy5c9b333/vDBIFCxZ0K7s0fvx4K1euXKb0kGtw0eDhWnJoxYoVJtjt27fPuU0Dhx5Pf4bq2bOnNWjQIOfj+nwN5MkNiHp/7Nixzn0mTZpkArD9uyQmdkDs27evuVZXr141969fv24Cn5YjUxcuXDDP+eGHH5zP2bVrl7V7927z/UMPPWT16dPHSi4CInyFWaZALFomSYvkateidnNqZXAthjp79mznPvq4duO98cYbzq5I7drU/ZRWXdcuzaefftr5HC3bpZNa9LmutDK5lvay/fe//5Vq1aqZQtDz58833ap2cejt27eb73V/7erUc7Dvt2/fPtl/Sz1n1y7P5s2bm2NpN21KXL582XR1aperFs/V8124cKHpNl29erWz+rp2j+q52zNddX8dkwX8CWOIQDx0VqaODZ48edJ81aB0//33m4AxfPhwUztQA2fsupSu45A61pgtW7b//2fLlMnUitPHXMWepKOBTscedawu9kxODSzq1VdfNeN4+lytkaljazruqcE7ObTqu+u5Z82a1RngUkI/NFy9etUE77///tvtsaZNmzqPPXPmTDNJadSoUdKsWTNzLXVcE/AnBEQgETq5o1OnTuZ26tQpmTVrlgmIefPmNfcTe158j+u22BNGYhddDQ8PlxIlSjgnmcRHA6u2QvV4mlYxZswY00L76aef0vTvqeeqNBjfddddCe7Xs2dPc9u7d69pIfft21fefPNN8zzAX9BlCsSircLz58/HuS46o1QDodKu0YsXL8qiRYvc9jlx4oT52qhRI5O/uHLlSudj2tLUyuJNmjRJ9Jpr16cGjcjISLftUVFRzi5Hrfau8ufPL927d5eXXnrJzDjV2ZppSYO7pmBMnTo1zmP2Oeq1tLt2tar6U089JR06dJANGzY4u5pT2jIFfIEWIhCLdml269bNtApr1qxpujo15UJbYt98843ZR9MjXnnlFenTp48MGzbM3NcxMx0b+89//iMVK1Y027Wb87nnnjPHePvtt6V///4mhSIxml6wZMkSM36p444adDQ9QVuEe/bsMS1KPbaOzWn3o6Y3TJ482QRGT3MBU+PDDz+UNm3amJueg35Q+O6778y1e+edd0ww1PPULtLq1aub67t06VLT2laaMqJjrRpU9QNHfGkXukjC8uXLzffaRau5kdqC1pb0HXfckea/M4ITK9UA8YiOjjZvuJpbp3l+ZcuWNeNe2lXpSoPgF198YVqPLVu2NAnwNm3N6QQTDab6vY5L3nfffW5BSwPqs88+K7Vr13Y7riaq6wSVtWvXmudqENVuRnvyjX1sDdJ2jmPv3r3N2GBsmsw+evRoE4D0Z2swGTdunMyYMcO5j46NRkREyMSJE6VQoUKJvib0nDWwa+CyHTt2TKZNm2YCtuYJtm3b1u1x7drVxzXvUfMlNQeyfv365rGYmBj59NNPTc6lTkTScUZtSbrSIKofLGLT8VPXiUtAahAQAQBgDBEAAAcm1QAAQEAEAMCBFiIAAAREAAAcaCECAEBABADAgRYiAAAERAAAHGghAgBAQAQAwIEWIgBAIPJ/DlcYkSP2Gt0AAAAASUVORK5CYII="></section><section class="cell"><p>接下来，在线性回归模型中，我们可以进行两种不同方式的预测。
+- 点预测
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mn>0</mn></msub><mo>&#x0003D;</mo><msubsup><mi>&#x1D431;</mi><mn>0</mn><mi>&#x02032;</mi></msubsup><msub><mover accent="true"><mrow><mrow><mi mathvariant="script">&#x003B2;</mi></mrow></mrow><mo>&#x0005E;</mo></mover><mn>0</mn></msub></mrow></math></p>
+<ul>
+<li>区间预测
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover accent="true"><mrow><mi>y</mi></mrow><mo>&#x0005E;</mo></mover><mn>0</mn></msub><mi>&#x000B1;</mi><msub><mi>t</mi><mrow><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B1;</mi><mo>&#x0002F;</mo><mn>2</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mi>p</mi><mo>&#x02212;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo><mover accent="true"><mrow><mi>&#x003C3;</mi></mrow><mo>&#x0005E;</mo></mover><msqrt><mrow><mn>1</mn><mo>&#x0002B;</mo><msubsup><mi>&#x1D431;</mi><mn>0</mn><mi>&#x02032;</mi></msubsup><mo stretchy="false">&#x00028;</mo><msup><mi>&#x1D417;</mi><mi>&#x02032;</mi></msup><mi>&#x1D417;</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msub><mi>&#x1D431;</mi><mn>0</mn></msub></mrow></msqrt></mrow></math>
+其中，<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mover accent="true"><mrow><mi>&#x003C3;</mi></mrow><mo>&#x0005E;</mo></mover><mn>2</mn></msup><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x02212;</mo><mi>p</mi><mo>&#x02212;</mo><mn>1</mn><msup><mo stretchy="false">&#x00029;</mo><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><msubsup><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup></mrow></math>.</li>
+</ul></section><section class="cell"><pre><code>## 自定义函数
+
+def prediction_interval(x0,X,y):
+    # Add intercept to the new vector
+    x0 = np.append(1,x0)
+    # Parameter setting
+    n = X.shape[0]
+    p = X.shape[1]-1
+    # Modelling
+    beta_hat = np.linalg.inv(X.T @ X) @ (X.T @ y) # parameter estimation
+    y_fitted = X @ beta_hat # fitted value
+    e = y_fitted - y # residuals
+    sigma2 = sum(e**2)/(n - p - 1) # estimate of sigma2
+    # Interval Construction
+    tVal = t.ppf(1-alpha/2, n- p - 1) # quantile
+    delta = tVal*np.sqrt(sigma2)*np.sqrt(1 + x0.T @ np.linalg.inv(X.T @ X) @ x0)
+    y0_fitted = x0 @ beta_hat
+    output = [y0_fitted - delta, y0_fitted + delta] # prediction interval
+    return output</code></pre></section><section class="cell"><pre><code>##  张三的预测
+# 点预测
+print(&quot;张三期末成绩的点预测为&quot;, np.around(model2.predict(x01),4))
+
+# 区间预测
+print(&quot;张三期末成绩的区间预测为&quot;, np.around(prediction_interval(x01,X,y),4))</code></pre><pre>张三期末成绩的点预测为 [90.3004]
+张三期末成绩的区间预测为 [81.6881 98.9128]
+</pre></section><section class="cell"><pre><code>##  李四的预测
+# 点预测
+print(&quot;李四期末成绩的点预测为&quot;, np.around(model2.predict(x02),4))
+
+# 区间预测
+print(&quot;李四期末成绩的区间预测为&quot;, np.around(prediction_interval(x02,X,y),4))</code></pre><pre>李四期末成绩的点预测为 [48.2851]
+李四期末成绩的区间预测为 [34.5122 62.058 ]
+</pre></section><section class="cell"><h4>随堂练习</h4>
+<h5>Q1: 李四期末成绩的点预测为多少？</h5>
+<h5>Q2: 李四期末成绩的区间预测为多少？</h5>
+<h5>Q3: 通过比较张三和李四期末成绩的预测区间，你有什么结论？</h5></section><section class="cell"></details>
+<details><summary>【点击提示】</summary>
+
+    用x02代替x01，重新运行一下代码。
+
+</details></section></main></html>

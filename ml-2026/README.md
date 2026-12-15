@@ -1,6 +1,6 @@
 # 环境与运行
 
-华东师范大学数据科学与工程学院 · 本科三年级 · 机器学习部分（2026 秋）
+华东师范大学数据科学与工程学院 · 本科三年级 · 统计方法与机器学习（2026 秋）
 
 ## 一键启动
 
@@ -50,11 +50,11 @@ pip install jupyterlab
 python -m ipykernel install --user --name ecnu-ml --display-name "机器学习课程 Python 3.14"
 ```
 
-完成后 JupyterLab 的内核列表里才会出现 `ecnu-ml`。第 10 章的 `ecnu-hf` 内核在开放第 10 章时再按当时说明安装。
+完成后 JupyterLab 的内核列表里才会出现 `ecnu-ml`。
 
-装好后回到「一键启动」。环境自检顺序：Python ≥ 3.12 → 提示符前是否出现 `(.venv)` → 是否在 `ml-2026` 目录内执行。完全不想装环境时，可将对应 `.ipynb` 上传 [Google Colab](https://colab.research.google.com/) 运行（第 10 章另需安装模型推理依赖）。
+装好后回到「一键启动」。环境自检顺序：Python ≥ 3.12 → 提示符前是否出现 `(.venv)` → 是否在 `ml-2026` 目录内执行。完全不想装环境时，可将对应 `.ipynb` 上传 [Google Colab](https://colab.research.google.com/) 运行。
 
-数据与配套文件：建议下载整个 `ml-2026` 目录，保留每讲 `notebook/data/README.md` 和 `notebook/helpers/`。第 4 讲附带信用卡 CSV；若遗漏，Notebook 会自动下载并转换，首次需要联网。只上传 `.ipynb` 到 Colab 时，使用绘图辅助文件的实验还需上传对应 `helpers/`。其他讲次的数据准备方式见其 Notebook；第 10 讲的 CPU 推理不要求 GPU，需安装其独立依赖。
+数据与配套文件：建议下载整个 `ml-2026` 目录，保留每讲 `notebook/data/README.md` 和 `notebook/helpers/`。第 4 讲附带信用卡 CSV；若遗漏，Notebook 会自动下载并转换，首次需要联网。只上传 `.ipynb` 到 Colab 时，使用绘图辅助文件的实验还需上传对应 `helpers/`。其他讲次的数据准备方式见其 Notebook。
 
 ## 课程材料在哪里
 
@@ -70,16 +70,9 @@ python -m ipykernel install --user --name ecnu-ml --display-name "机器学习�
 
 **学生参考外链**：[机器学习课程参考外链](docs/机器学习课程参考外链.md) 按章节整理了官方教程、数据集、其他学校课件和补充阅读，用于课前预习、课后复习和实验查阅；另有[延伸阅读与参考资源](docs/resources.html)按主题精简版。
 
-## 内核选择（重要）
+## 内核选择
 
-课件数字锚定在两组环境，**请按章节选择内核**：
-
-| 内核名 | 用于 |
-|---|---|
-| **ecnu-ml**（`.venv`，scikit-learn 1.9.0） | 第 1–9 章 |
-| **ecnu-hf**（`.venv-hf`，PyTorch + transformers） | 第 10 章 |
-
-在 JupyterLab 菜单 **Kernel → Change Kernel** 切换。第 1–9 章请勿选 HF 内核，否则结果可能与课件不一致。建议 **File → Save Notebook As** 另存副本再改代码，避免覆盖原文件。两个内核都需先注册：`ecnu-ml` 见下方「首次使用：安装环境」第 3 步；`ecnu-hf` 在第 10 章开放时提供安装说明。
+第 1–12 讲使用课程内核 `ecnu-ml`。在 JupyterLab 中通过 **Kernel → Change Kernel** 选择内核。
 
 ## 在 Lab 里操作
 

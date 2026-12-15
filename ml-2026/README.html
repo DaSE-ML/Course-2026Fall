@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>环境与运行</title><link rel="stylesheet" href="lessons/assets/portal.css"></head><body><main class="doc-main"><header class="doc-header"><a class="back" href="index.html">← 返回课程目录</a><div class="doc-nav"><a class="btn btn-sm btn-ghost" href="README-student.html">环境与运行</a><a class="btn btn-sm btn-ghost" href="docs/02-resource-map-student.html">资料来源</a></div></header><h1 id="环境与运行">环境与运行</h1>
-<p>华东师范大学数据科学与工程学院 · 本科三年级 · 机器学习部分（2026
+<p>华东师范大学数据科学与工程学院 · 本科三年级 · 统计方法与机器学习（2026
 秋）</p>
 <h2 id="一键启动">一键启动</h2>
 <ul>
@@ -38,20 +38,17 @@ class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-
 <p><strong>第 3 步 · 注册课程内核（一次性）</strong></p>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> ipykernel install <span class="at">--user</span> <span class="at">--name</span> ecnu-ml <span class="at">--display-name</span> <span class="st">&quot;机器学习课程 Python 3.14&quot;</span></span></code></pre></div>
-<p>完成后 JupyterLab 的内核列表里才会出现 <code>ecnu-ml</code>。第 10
-章的 <code>ecnu-hf</code> 内核在开放第 10 章时再按当时说明安装。</p>
+<p>完成后 JupyterLab 的内核列表里才会出现 <code>ecnu-ml</code>。</p>
 <p>装好后回到「一键启动」。环境自检顺序：Python ≥ 3.12 →
 提示符前是否出现 <code>(.venv)</code> → 是否在 <code>ml-2026</code>
 目录内执行。完全不想装环境时，可将对应 <code>.ipynb</code> 上传 <a
-href="https://colab.research.google.com/">Google Colab</a> 运行（第 10
-章另需安装模型推理依赖）。</p>
+href="https://colab.research.google.com/">Google Colab</a> 运行。</p>
 <p>数据与配套文件：建议下载整个 <code>ml-2026</code> 目录，保留每讲
 <code>notebook/data/README.md</code> 和
 <code>notebook/helpers/</code>。第 4 讲附带信用卡 CSV；若遗漏，Notebook
 会自动下载并转换，首次需要联网。只上传 <code>.ipynb</code> 到 Colab
 时，使用绘图辅助文件的实验还需上传对应
-<code>helpers/</code>。其他讲次的数据准备方式见其 Notebook；第 10 讲的
-CPU 推理不要求 GPU，需安装其独立依赖。</p>
+<code>helpers/</code>。其他讲次的数据准备方式见其 Notebook。</p>
 <h2 id="课程材料在哪里">课程材料在哪里</h2>
 <p>每章材料在 <code>lessons/0X-讲名/</code>：</p>
 <table>
@@ -81,34 +78,8 @@ CPU 推理不要求 GPU，需安装其独立依赖。</p>
 href="docs/机器学习课程参考外链.md">机器学习课程参考外链</a>
 按章节整理了官方教程、数据集、其他学校课件和补充阅读，用于课前预习、课后复习和实验查阅；另有<a
 href="docs/resources.html">延伸阅读与参考资源</a>按主题精简版。</p>
-<h2 id="内核选择重要">内核选择（重要）</h2>
-<p>课件数字锚定在两组环境，<strong>请按章节选择内核</strong>：</p>
-<table>
-<thead>
-<tr>
-<th>内核名</th>
-<th>用于</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ecnu-ml</strong>（<code>.venv</code>，scikit-learn
-1.9.0）</td>
-<td>第 1–9 章</td>
-</tr>
-<tr>
-<td><strong>ecnu-hf</strong>（<code>.venv-hf</code>，PyTorch +
-transformers）</td>
-<td>第 10 章</td>
-</tr>
-</tbody>
-</table>
-<p>在 JupyterLab 菜单 <strong>Kernel → Change Kernel</strong> 切换。第
-1–9 章请勿选 HF 内核，否则结果可能与课件不一致。建议 <strong>File → Save
-Notebook As</strong>
-另存副本再改代码，避免覆盖原文件。两个内核都需先注册：<code>ecnu-ml</code>
-见下方「首次使用：安装环境」第 3 步；<code>ecnu-hf</code> 在第 10
-章开放时提供安装说明。</p>
+<h2 id="内核选择重要">内核选择</h2>
+<p>第 1–12 讲使用课程内核 <code>ecnu-ml</code>。在 JupyterLab 中通过 <strong>Kernel → Change Kernel</strong> 选择内核。</p>
 <h2 id="在-lab-里操作">在 Lab 里操作</h2>
 <ul>
 <li><strong>Shift+Enter</strong>：运行当前单元格</li>
