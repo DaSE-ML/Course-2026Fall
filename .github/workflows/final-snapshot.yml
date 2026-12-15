@@ -1,0 +1,43 @@
+# 2026 秋季期末：作业截止（2026-12-31 20:00 北京时间）后自动执行
+#   1. 期末提交状态快照（全部 23 个组仓 × 全部分支的 HEAD 与文件清单，按提交时间标注截止前/后）
+#   2. 把组员（direct 协作者）权限降为 read——助教走 instructors team，不受影响
+# cron 在 UTC 12:05（北京 20:05）触发，GitHub 调度可能延迟几分钟；截止判定以脚本内
+# DEADLINE（提交时间戳）为准，与实际抓取时刻无关，补交在报告中单独标注。
+# 一次性任务：cron 只在 12-31 触发一次，之后自然停用。下学期复用：复制本文件，
+# 改两个脚本里的 DEADLINE / 学期与仓库列表、本文件的 cron 即可。
+# 手动补跑：仓库 Actions 页选本 workflow → Run workflow（注意重复执行只更新快照，降权幂等）。
+
+name: final-submission-snapshot
+
+on:
+  schedule:
+    - cron: "5 12 31 12 *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 期末提交状态快照（23 组仓全分支）
+        env:
+          GH_TOKEN: ${{ secrets.TRAFFIC_PAT }}
+        run: python3 .github/scripts/final_snapshot.py
+
+      - name: 组员权限降为 read（助教 team 不变）
+        env:
+          GH_TOKEN: ${{ secrets.TRAFFIC_PAT }}
+        run: python3 .github/scripts/demote_students.py
+
+      - name: 提交
+        run: |
+          git config user.name "traffic-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats/
+          if git diff --cached --quiet; then echo "无变化"; exit 0; fi
+          git commit -m "期末提交状态快照与权限降级记录（截止 2026-12-31 20:00）"
+          git push
