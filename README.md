@@ -150,6 +150,8 @@
 
 进入 **[课程入口](ml-2026/index.html)** 可查看已经开放的章节。课件和实验阅读版可直接在浏览器中打开；需要运行 notebook 时，请按照 [环境与运行说明](ml-2026/README.md) 启动 JupyterLab。
 
+在线浏览入口（GitHub Pages）：**[网页课件与实验主页](https://dase-ml.github.io/Course-2026Fall/ml-2026/index.html)** ｜ **[方差分析 AI 动画演示（多重比较错误率膨胀）](https://dase-ml.github.io/Course-2026Fall/ml-2026/lessons/09-anova/slides.html#slide-71)** ｜ **[实验作业一 AI 协评示例](https://dase-ml.github.io/Course-2026Fall/ml-2026/lessons/09-anova/hw1-ai-review.html)**
+
 ## 课程讨论
 
 欢迎同学们参与 [Discussions](https://github.com/DaSE-ML/Course-2026Fall/discussions)，交流课程内容、实验结果、学习体会和相关资料。发帖前请先搜索是否已有相近主题，并避免公开密码、Token、学号、电话等敏感信息。
