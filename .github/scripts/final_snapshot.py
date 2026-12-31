@@ -123,7 +123,11 @@ def main():
     }
     for repo in GROUPS:
         print(f"采集 {repo} ...", flush=True)
-        snap["repos"][repo] = snapshot_repo(repo)
+        try:
+            snap["repos"][repo] = snapshot_repo(repo)
+        except Exception as e:  # 单仓失败只记录，不中断其余组仓的采集
+            snap["repos"][repo] = {"error": str(e)[:200]}
+            print(f"⚠️ {repo} 采集失败：{str(e)[:120]}", flush=True)
     with open(os.path.join(out_dir, "final-submission-snapshot.json"), "w", encoding="utf-8") as f:
         json.dump(snap, f, ensure_ascii=False, indent=1)
     with open(os.path.join(out_dir, "final-submission-report.md"), "w", encoding="utf-8") as f:
