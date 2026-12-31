@@ -8,547 +8,762 @@
   "morningD"
  ],
  "summary": {
-  "demoted": 0,
+  "demoted": 107,
   "would_demote": 0,
   "skipped": 0,
-  "failures": 107
+  "failures": 0
  },
- "changes": [],
- "failures": [
+ "changes": [
   {
    "repo": "ML26-01",
    "login": "Frank-whw",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-01",
    "login": "Qiuxulan",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-01",
    "login": "Luli3220",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-01",
    "login": "oceancat91",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-01",
    "login": "Ziccc1",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-02",
    "login": "aaazzzaazzz",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-02",
    "login": "ArchyixWang",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-02",
    "login": "madoka-m111",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-02",
    "login": "SENSE-347",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-03",
    "login": "zlr2005",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-03",
    "login": "Jessica161241",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-03",
    "login": "chenyunshu1031",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-03",
    "login": "Mengqian-coder",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-03",
    "login": "zhuzhuxia-123-b",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-04",
    "login": "pck-altra",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-04",
    "login": "Robert4063",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-04",
    "login": "1502229193-crypto",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-04",
    "login": "pyf060502-glitch",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-04",
    "login": "cylnew",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-05",
    "login": "Das-Geschenk",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-05",
    "login": "sparkel001",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-05",
    "login": "crystal632",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-05",
    "login": "chen-yuhang-lab",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-06",
    "login": "WinkelzzZ",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-06",
    "login": "dlulu0321",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-06",
    "login": "kinnekovo",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-06",
    "login": "lbxx-yyxzz",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-06",
    "login": "honeySeae",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-08",
    "login": "yucc280",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-08",
    "login": "sorrru",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-08",
    "login": "winkwinkk",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-08",
    "login": "syyyyssyy",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-09",
    "login": "autu-mn",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-09",
    "login": "Moarmyrosin",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-09",
    "login": "luyian2006",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-09",
    "login": "BugSynth",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-09",
    "login": "perrrseus",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-10",
    "login": "sakannnna",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-10",
    "login": "Tequlia-Hermit",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-10",
    "login": "ouyangfengan",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-10",
    "login": "haoziwei201",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-10",
    "login": "Wzk11111",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-11",
    "login": "Lotus050526",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-11",
    "login": "deng-lao1224",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-11",
    "login": "CitrusAllergy",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-11",
    "login": "water0417",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-12",
    "login": "OOoolyp",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-12",
    "login": "lilitong1027",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-12",
    "login": "huiyaou",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-12",
    "login": "joyce1116",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-12",
    "login": "Deng-aidi",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-13",
    "login": "xuxAkiss",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-13",
    "login": "belovetlh",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-13",
    "login": "ToMyMoon",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-13",
    "login": "shixuhui-ops",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-13",
    "login": "xxxsheepkk",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-14",
    "login": "Rave938",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-14",
    "login": "wyx494",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-14",
    "login": "NOOBW0808",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-14",
    "login": "loiolee",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-14",
    "login": "ding89852",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-15",
    "login": "LyxCCBZ",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-15",
    "login": "begonialavender",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-15",
    "login": "yun12345-oss",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-15",
    "login": "3217432735",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-16",
    "login": "ShuTiao06",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-16",
    "login": "konnichiwawa",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-16",
    "login": "Caraice",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-16",
    "login": "Yujuanxiaozhu",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-17",
    "login": "X-Ethan",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-17",
    "login": "Xuxalk",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-17",
    "login": "vvangzt",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-17",
    "login": "people486",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-17",
    "login": "luochenxia",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-18",
    "login": "awei0726",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-18",
    "login": "xiye615",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-18",
    "login": "4a2b2",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-18",
    "login": "Huska2006",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-18",
    "login": "keytolovelhm",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-19",
    "login": "miracle7017",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-19",
    "login": "FleabagK",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-19",
    "login": "bennie0321equinox-ux",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-19",
    "login": "meltedberry",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-19",
    "login": "burger123921",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-20",
    "login": "mj20050127",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-20",
    "login": "Mediocrity-919",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-20",
    "login": "Mengziyang111",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-20",
    "login": "ctasr",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-21",
    "login": "Day0God",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-21",
    "login": "yyyyylw",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-21",
    "login": "Sunset917",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-21",
    "login": "zechun115",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-22",
    "login": "Kallen-Dis",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-22",
    "login": "Hongejek",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-22",
    "login": "TinjiYDon",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-22",
    "login": "yii999-o",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-22",
    "login": "Feiyu37yyc16",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-23",
    "login": "shadawwuegidua",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-23",
    "login": "ShrHang",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-23",
    "login": "zwyzq",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-23",
    "login": "tgto677",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-23",
    "login": "lyf-666666",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-25",
    "login": "Rbmmmm",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-25",
    "login": "Ferrari2006",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-25",
    "login": "DawnECNU",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-25",
    "login": "lingkun-Zhang",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   },
   {
    "repo": "ML26-25",
    "login": "c2h5ohjiujing-eng",
-   "error": "gh api -X PUT... 重试 3 次仍失败: "
+   "before": "write",
+   "after": "read",
+   "action": "demoted"
   }
- ]
+ ],
+ "failures": [],
+ "note": "首次 Action 执行因 PAT 缺 Administration:write 全部 403；改由教师本机执行成功。PUT 成功返回 204 空响应体曾被脚本误计为失败，此处按抽验事实（组员 role_name 均已为 read）更正。"
 }

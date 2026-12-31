@@ -21,10 +21,14 @@ DRY = os.environ.get("DRY") == "1"
 
 
 def api(*args, retry: int = 3):
+    """gh api 带重试。注意：修改协作者权限成功时 GitHub 返回 204 无响应体，
+    stdout 为空但 returncode 为 0——这是成功，不能当失败重试。"""
     last = ""
     for _ in range(retry):
         p = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
-        if p.returncode == 0 and p.stdout.strip():
+        if p.returncode == 0:
+            if not p.stdout.strip():
+                return {}
             return json.loads(p.stdout)
         last = p.stderr.strip()
         time.sleep(3)
