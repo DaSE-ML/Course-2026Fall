@@ -1,5 +1,5 @@
 {
- "executed_at": "2026-12-31T22:08:42+08:00",
+ "executed_at": "2027-01-01T03:49:20+08:00",
  "dry_run": false,
  "keep_list": [
   "RheinXenon",
@@ -8,762 +8,547 @@
   "morningD"
  ],
  "summary": {
-  "demoted": 107,
+  "demoted": 0,
   "would_demote": 0,
   "skipped": 0,
-  "failures": 0
+  "failures": 107
  },
- "changes": [
+ "changes": [],
+ "failures": [
   {
    "repo": "ML26-01",
    "login": "Frank-whw",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-01",
    "login": "Qiuxulan",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-01",
    "login": "Luli3220",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-01",
    "login": "oceancat91",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-01",
    "login": "Ziccc1",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-02",
    "login": "aaazzzaazzz",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-02",
    "login": "ArchyixWang",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-02",
    "login": "madoka-m111",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-02",
    "login": "SENSE-347",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-03",
    "login": "zlr2005",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-03",
    "login": "Jessica161241",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-03",
    "login": "chenyunshu1031",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-03",
    "login": "Mengqian-coder",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-03",
    "login": "zhuzhuxia-123-b",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-04",
    "login": "pck-altra",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-04",
    "login": "Robert4063",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-04",
    "login": "1502229193-crypto",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-04",
    "login": "pyf060502-glitch",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-04",
    "login": "cylnew",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-05",
    "login": "Das-Geschenk",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-05",
    "login": "sparkel001",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-05",
    "login": "crystal632",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-05",
    "login": "chen-yuhang-lab",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-06",
    "login": "WinkelzzZ",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-06",
    "login": "dlulu0321",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-06",
    "login": "kinnekovo",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-06",
    "login": "lbxx-yyxzz",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-06",
    "login": "honeySeae",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-08",
    "login": "yucc280",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-08",
    "login": "sorrru",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-08",
    "login": "winkwinkk",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-08",
    "login": "syyyyssyy",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-09",
    "login": "autu-mn",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-09",
    "login": "Moarmyrosin",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-09",
    "login": "luyian2006",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-09",
    "login": "BugSynth",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-09",
    "login": "perrrseus",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-10",
    "login": "sakannnna",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-10",
    "login": "Tequlia-Hermit",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-10",
    "login": "ouyangfengan",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-10",
    "login": "haoziwei201",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-10",
    "login": "Wzk11111",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-11",
    "login": "Lotus050526",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-11",
    "login": "deng-lao1224",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-11",
    "login": "CitrusAllergy",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-11",
    "login": "water0417",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-12",
    "login": "OOoolyp",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-12",
    "login": "lilitong1027",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-12",
    "login": "huiyaou",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-12",
    "login": "joyce1116",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-12",
    "login": "Deng-aidi",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-13",
    "login": "xuxAkiss",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-13",
    "login": "belovetlh",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-13",
    "login": "ToMyMoon",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-13",
    "login": "shixuhui-ops",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-13",
    "login": "xxxsheepkk",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-14",
    "login": "Rave938",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-14",
    "login": "wyx494",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-14",
    "login": "NOOBW0808",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-14",
    "login": "loiolee",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-14",
    "login": "ding89852",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-15",
    "login": "LyxCCBZ",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-15",
    "login": "begonialavender",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-15",
    "login": "yun12345-oss",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-15",
    "login": "3217432735",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-16",
    "login": "ShuTiao06",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-16",
    "login": "konnichiwawa",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-16",
    "login": "Caraice",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-16",
    "login": "Yujuanxiaozhu",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-17",
    "login": "X-Ethan",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-17",
    "login": "Xuxalk",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-17",
    "login": "vvangzt",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-17",
    "login": "people486",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-17",
    "login": "luochenxia",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-18",
    "login": "awei0726",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-18",
    "login": "xiye615",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-18",
    "login": "4a2b2",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-18",
    "login": "Huska2006",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-18",
    "login": "keytolovelhm",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-19",
    "login": "miracle7017",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-19",
    "login": "FleabagK",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-19",
    "login": "bennie0321equinox-ux",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-19",
    "login": "meltedberry",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-19",
    "login": "burger123921",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-20",
    "login": "mj20050127",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-20",
    "login": "Mediocrity-919",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-20",
    "login": "Mengziyang111",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-20",
    "login": "ctasr",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-21",
    "login": "Day0God",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-21",
    "login": "yyyyylw",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-21",
    "login": "Sunset917",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-21",
    "login": "zechun115",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-22",
    "login": "Kallen-Dis",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-22",
    "login": "Hongejek",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-22",
    "login": "TinjiYDon",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-22",
    "login": "yii999-o",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-22",
    "login": "Feiyu37yyc16",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-23",
    "login": "shadawwuegidua",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-23",
    "login": "ShrHang",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-23",
    "login": "zwyzq",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-23",
    "login": "tgto677",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-23",
    "login": "lyf-666666",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-25",
    "login": "Rbmmmm",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-25",
    "login": "Ferrari2006",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-25",
    "login": "DawnECNU",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-25",
    "login": "lingkun-Zhang",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   },
   {
    "repo": "ML26-25",
    "login": "c2h5ohjiujing-eng",
-   "before": "write",
-   "after": "read",
-   "action": "demoted"
+   "error": "gh api -X PUT... 重试 3 次仍失败: gh: Resource not accessible by personal access token (HTTP 403)"
   }
- ],
- "failures": [],
- "note": "首次 Action 执行因 PAT 缺 Administration:write 全部 403；改由教师本机执行成功。PUT 成功返回 204 空响应体曾被脚本误计为失败，此处按抽验事实（组员 role_name 均已为 read）更正。"
+ ]
 }
